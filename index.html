@@ -165,10 +165,12 @@ input:not([type=checkbox]):focus, select:focus { outline: 2px solid var(--accent
 
 <main id="admin" hidden>
   <div class="row adminTop"><div><h1>Who can use People Desk</h1><p id="adminSub"></p></div><button id="adminRefresh" class="btn push">Refresh</button><button id="adminBack" class="btn solid">Back to dashboard</button></div>
-  <div id="adminMsg" class="msg" role="status" hidden></div>
-  <section class="panel box"><h2>Waiting for approval <span id="pendingCount" class="tag warn"></span></h2><div id="pending"></div></section>
-  <section class="panel box"><h2>Everyone else</h2><div id="others"></div></section>
-  <section class="panel box"><h2>Recent activity</h2><ul id="history"></ul></section>
+  <div id="adminBody">
+    <div id="adminMsg" class="msg" role="status" hidden></div>
+    <section class="panel box"><h2>Waiting for approval <span id="pendingCount" class="tag warn"></span></h2><div id="pending"></div></section>
+    <section class="panel box"><h2>Everyone else</h2><div id="others"></div></section>
+    <section class="panel box"><h2>Recent activity</h2><ul id="history"></ul></section>
+  </div>
 </main>
 <iframe id="frame" title="People Desk" hidden></iframe>
 
@@ -252,12 +254,12 @@ input:not([type=checkbox]):focus, select:focus { outline: 2px solid var(--accent
     document.querySelectorAll('[data-show]').forEach(b => { b.textContent = 'Show' })
     $('tmsSession').value = ''
   }
-  function closeFrame() { $('frame').hidden = true; $('frame').removeAttribute('srcdoc'); $('frame').src = 'about:blank' }
+  function closeFrame() { onCounts = null; $('frame').hidden = true; $('frame').removeAttribute('srcdoc'); $('frame').src = 'about:blank' }
   function logOut(type, msg) {
     turn++
     const old = session
     keep(null); store.set(TMS, null); me = null
-    clearSecrets(); closeFrame(); $('pending').replaceChildren(); $('others').replaceChildren(); $('history').replaceChildren()
+    clearSecrets(); closeFrame(); for (const n of [A.pending, A.others, A.history]) n.replaceChildren(); note(A.adminMsg, 'info', '')
     if (old) fetch(API + '/auth/v1/logout?scope=local', { method: 'POST', headers: { apikey: KEY, Authorization: 'Bearer ' + old.access } }).catch(() => {})
     show('login', type, msg)
   }
@@ -319,18 +321,23 @@ input:not([type=checkbox]):focus, select:focus { outline: 2px solid var(--accent
     get admin() { return !!(me && me.admin) },
     askToken: (type, msg) => { turn++; askToken(type, msg) },
     openAdmin,
+    showAdmin: place => showAdmin(place),
+    watchAdmin: tell => watchAdmin(tell),
     logOut: () => logOut('info', '')
   }
   // Blocking someone also closes a dashboard that is already open.
   async function recheck() {
     if (!me || !session) return
     const mine = turn
-    try { const got = await ask('me'); if (mine !== turn) return; me = got; if (me.status !== 'approved') { turn++; showWait(me.status) } }
+    try { const got = await ask('me'); if (mine !== turn) return; me = got; if (me.status !== 'approved') { turn++; showWait(me.status) } else if (me.admin && onCounts) await drawAdmin() }
     catch (e) { if (mine === turn && e.code === 'session') logOut('bad', e.message) }
   }
   setInterval(recheck, 120000)
 
   /* ---------- admin ---------- */
+  // One block, shown on this page or moved into the dashboard's Admin section, so its parts are looked up once.
+  const A = Object.fromEntries(['adminBody', 'adminMsg', 'pendingCount', 'pending', 'others', 'history'].map(id => [id, $(id)]))
+  let onCounts = null
   const when = iso => iso ? new Date(iso).toLocaleString('en-GB', { timeZone: 'Asia/Kolkata', day: 'numeric', month: 'short', year: 'numeric', hour: 'numeric', minute: '2-digit', hour12: true }) : 'Never'
   function el(tag, cls, ...kids) { const n = document.createElement(tag); if (cls) n.className = cls; n.append(...kids); return n }
   const TAG = { approved: ['ok', 'Approved'], pending: ['warn', 'Waiting'], rejected: ['bad', 'Rejected'], blocked: ['bad', 'Blocked'] }
@@ -350,13 +357,13 @@ input:not([type=checkbox]):focus, select:focus { outline: 2px solid var(--accent
   async function decide(p, status, acts) {
     acts.querySelectorAll('button').forEach(b => { b.disabled = true })
     try { await ask('decide', { user_id: p.user_id, status }); await drawAdmin(p.full_name + ': ' + TAG[status][1].toLowerCase() + '.') }
-    catch (e) { acts.querySelectorAll('button').forEach(b => { b.disabled = false }); trouble(e, $('adminMsg')) }
+    catch (e) { acts.querySelectorAll('button').forEach(b => { b.disabled = false }); trouble(e, A.adminMsg) }
   }
   async function guarded(acts, run) {
     acts.querySelectorAll('button').forEach(b => { b.disabled = true })
     try { await drawAdmin(await run()) }
-    catch (e) { acts.querySelectorAll('button').forEach(b => { b.disabled = false }); trouble(e, $('adminMsg')) }
-    scrollTo(0, 0)
+    catch (e) { acts.querySelectorAll('button').forEach(b => { b.disabled = false }); trouble(e, A.adminMsg) }
+    A.adminMsg.scrollIntoView({ block: 'center' })
   }
   function newPassword(p, acts) {
     if (confirm('Give ' + p.full_name + ' a new password? The old one stops working.')) guarded(acts, async () => 'New password for ' + p.full_name + ': ' + (await ask('newpassword', { user_id: p.user_id })).password + '  Tell them in person. It is shown only once.')
@@ -367,18 +374,28 @@ input:not([type=checkbox]):focus, select:focus { outline: 2px solid var(--accent
   async function drawAdmin(msg) {
     const { people, history } = await ask('list')
     const waiting = people.filter(p => p.status === 'pending'), rest = people.filter(p => p.status !== 'pending')
-    $('pendingCount').textContent = waiting.length; $('pendingCount').hidden = !waiting.length
+    A.pendingCount.textContent = waiting.length; A.pendingCount.hidden = !waiting.length
     $('adminSub').textContent = people.filter(p => p.status === 'approved').length + ' approved, ' + waiting.length + ' waiting'
-    $('pending').replaceChildren(...(waiting.length ? waiting.map(person) : [el('p', 'none', 'No one is waiting.')]))
-    $('others').replaceChildren(...(rest.length ? rest.map(person) : [el('p', 'none', 'No one yet.')]))
-    $('history').replaceChildren(...history.map(h => el('li', '', el('time', '', when(h.at)), el('span', '', h.email + ': ' + h.action + (h.by_email ? ' by ' + h.by_email : '')))))
-    note($('adminMsg'), 'info', msg)
+    A.pending.replaceChildren(...(waiting.length ? waiting.map(person) : [el('p', 'none', 'No one is waiting.')]))
+    A.others.replaceChildren(...(rest.length ? rest.map(person) : [el('p', 'none', 'No one yet.')]))
+    A.history.replaceChildren(...history.map(h => el('li', '', el('time', '', when(h.at)), el('span', '', h.email + ': ' + h.action + (h.by_email ? ' by ' + h.by_email : '')))))
+    if (msg !== undefined) note(A.adminMsg, 'info', msg)
+    if (onCounts) onCounts(waiting.length, people.filter(p => p.status === 'approved').length)
   }
+  // Inside the dashboard: the same lists, in the place the dashboard gives.
+  async function showAdmin(place) {
+    if (A.adminBody.parentNode !== place) place.append(A.adminBody)
+    note(A.adminMsg, 'info', 'Loading…')
+    try { await drawAdmin('') } catch (e) { trouble(e, A.adminMsg) }
+  }
+  // Tells the dashboard how many people are waiting, now and every two minutes.
+  function watchAdmin(tell) { onCounts = tell; drawAdmin().catch(() => { /* the next check tries again */ }) }
   async function openAdmin() {
+    if (A.adminBody.parentNode !== $('admin')) $('admin').append(A.adminBody)
     $('gate').hidden = true; $('frame').hidden = true; $('admin').hidden = false
     $('adminBack').textContent = $('frame').hasAttribute('srcdoc') ? 'Back to dashboard' : 'Back'
-    note($('adminMsg'), 'info', 'Loading…')
-    try { await drawAdmin('') } catch (e) { trouble(e, $('adminMsg')) }
+    note(A.adminMsg, 'info', 'Loading…')
+    try { await drawAdmin('') } catch (e) { trouble(e, A.adminMsg) }
     if (!$('admin').hidden) $('adminBack').focus()
   }
   $('adminRefresh').onclick = openAdmin
