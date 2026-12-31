@@ -66,1036 +66,372 @@ input:not([type=checkbox]):focus, select:focus { outline: 2px solid var(--accent
 .mark { display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 8px; background: var(--solid); color: #fff; } .mark svg { width: 18px; height: 18px; stroke-width: 2; }
 .panel { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--lift); min-width: 0; }
 
-/* sign in */
-#login { min-height: 100vh; display: grid; grid-template-columns: minmax(0, 400px); place-content: center; padding: 24px; }
-.signin { padding: 32px; }
-.signin h1 { font-size: 22px; margin: 20px 0 6px; }
-.signin form { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; margin: 20px 0 14px; }
-.signin label { font-weight: 500; margin-top: 8px; } .signin label small { font-weight: 400; color: var(--soft); }
-.field { position: relative; } .field input { width: 100%; min-height: 40px; } #token { padding-right: 62px; } .field .text { position: absolute; right: 12px; top: 8px; }
-.signin form > .btn { min-height: 40px; margin-top: 14px; }
-.signin .msg { margin-bottom: 14px; }
-.or { display: flex; align-items: center; gap: 12px; color: var(--soft); font-size: 13px; margin-bottom: 14px; } .or::before, .or::after { content: ''; flex: 1; border-top: 1px solid var(--line); }
-#sample { width: 100%; min-height: 40px; }
-
-/* shell */
-#app { display: grid; grid-template-columns: 232px minmax(0, 1fr); min-height: 100vh; }
-.rail { position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column; gap: 2px; padding: 16px 12px; background: var(--rail); color: #fff; }
-.rail .mark { background: rgb(255 255 255 / .16); } .rail :focus-visible { outline-color: #fff; }
-.brand { display: flex; align-items: center; gap: 10px; padding: 2px 8px 20px; font-size: 15px; font-weight: 600; letter-spacing: -.01em; }
-.rail button { display: flex; align-items: center; gap: 10px; min-height: 36px; padding: 0 10px; border: 0; border-radius: 8px; background: none; color: var(--rail-soft); font-weight: 500; text-align: left; white-space: nowrap; }
-.rail button:hover { background: rgb(255 255 255 / .09); color: #fff; }
-.rail button[aria-current=page] { background: var(--rail-on); color: #fff; }
-.rail .n { margin-left: auto; font-size: 12px; font-variant-numeric: tabular-nums; }
-.gap { flex: 1; }
-.state { display: flex; align-items: center; gap: 8px; padding: 12px 10px 8px; border-top: 1px solid rgb(255 255 255 / .16); font-size: 13px; color: var(--rail-soft); } .state::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: #22a35a; }
-.state.sample::before { background: #d98a1c; }
-.stage { min-width: 0; }
-.top { position: sticky; top: 0; z-index: 4; display: flex; align-items: center; gap: 8px; min-height: 64px; padding: 10px 28px; background: var(--surface); border-bottom: 1px solid var(--line); }
-.top h1 { font-size: 18px; } .top p { color: var(--soft); font-size: 13px; }
-.content { display: grid; gap: 16px; padding: 20px 28px 40px; max-width: 1560px; margin: 0 auto; }
-.content > section { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; min-width: 0; }
-
-/* summary */
-.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 16px; }
-.kpi { padding: 16px; text-align: left; transition: border-color .12s; } .kpi:hover { border-color: var(--edge); }
-.kpi[aria-pressed=true] { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
-.kpi .cap { display: flex; align-items: center; justify-content: space-between; color: var(--soft); font-weight: 500; }
-.kpi b { display: inline-block; margin: 8px 8px 0 0; font-size: 28px; font-weight: 600; line-height: 1.15; letter-spacing: -.02em; }
-.kpi small { color: var(--soft); font-size: 13px; }
-.meter { display: block; height: 4px; margin-top: 12px; border-radius: 2px; background: var(--track); overflow: hidden; } .meter i { display: block; height: 100%; width: var(--w); border-radius: 2px; background: var(--accent); }
-.insights { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
-.insights > .panel { padding: 16px; display: flex; flex-direction: column; } .insights header { display: flex; justify-content: space-between; gap: 8px; margin-bottom: 14px; } .insights header p { color: var(--soft); font-size: 13px; }
-.plot { position: relative; flex: 1; min-height: 190px; display: flex; gap: 2px; margin-left: 26px; padding-bottom: 24px; }
-.plot .line { position: absolute; left: 0; right: 0; border-top: 1px solid var(--line); } .plot .line span { position: absolute; right: 100%; top: -9px; margin-right: 8px; font-size: 12px; color: var(--soft); font-variant-numeric: tabular-nums; }
-.col { position: relative; flex: 1; display: flex; align-items: flex-end; justify-content: center; border-radius: 4px 4px 0 0; } .col:hover, .col:focus-visible { background: var(--sunk); }
-.col i { position: relative; width: min(22px, 64%); height: var(--h); border-radius: 4px 4px 0 0; background: var(--accent); }
-.col > span { position: absolute; top: 100%; margin-top: 5px; font-size: 12px; color: var(--soft); white-space: nowrap; }
-.col em { display: none; position: absolute; z-index: 3; bottom: calc(var(--h) + 8px); left: 50%; transform: translateX(-50%); padding: 6px 10px; border-radius: 8px; background: var(--btn); color: var(--btn-ink); font-style: normal; font-size: 12.5px; white-space: nowrap; pointer-events: none; } .col:hover em, .col:focus-visible em { display: block; }
-.col:nth-last-child(-n+2) em { left: auto; right: 0; transform: none; } .col.first em { left: 0; transform: none; }
-.dept { display: grid; grid-template-columns: minmax(0, 142px) minmax(0, 1fr) 30px; align-items: center; gap: 10px; width: calc(100% + 16px); min-height: 28px; margin: 0 -8px; padding: 0 8px; border: 0; border-radius: 6px; background: none; text-align: left; }
-.dept span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .dept span:last-child { text-align: right; font-variant-numeric: tabular-nums; font-weight: 500; }
-.dept i { height: 8px; width: var(--w); border-radius: 0 4px 4px 0; background: var(--accent); }
-.dept:hover { background: var(--sunk); } .dept[aria-pressed=true] { background: var(--accent-soft); color: var(--accent-ink); font-weight: 500; }
-.exit { display: flex; align-items: center; justify-content: space-between; gap: 10px; width: calc(100% + 16px); margin: 0 -8px; padding: 5px 8px; border: 0; border-radius: 8px; background: none; } .exit:hover { background: var(--sunk); }
-
-/* lists */
-.tools { padding: 12px 16px; border-bottom: 1px solid var(--line); } .tools h2 { margin-right: 4px; }
-.find { position: relative; flex: 1 1 200px; max-width: 300px; } .find svg { position: absolute; left: 11px; top: 10px; width: 16px; height: 16px; color: var(--soft); pointer-events: none; } .find input { width: 100%; padding-left: 34px; }
-#filterRow { padding: 10px 16px; border-bottom: 1px solid var(--line); background: var(--bg); } #filterRow > .cap { display: inline-flex; align-items: center; gap: 7px; margin-right: 4px; font-weight: 500; } #filterRow > .cap svg { width: 16px; height: 16px; color: var(--accent); }
-#filters { display: flex; flex-wrap: wrap; gap: 8px; min-width: 0; } #matchCount { color: var(--soft); font-size: 13px; }
-.filter { display: inline-flex !important; align-items: center; gap: 0 !important; min-width: 0; max-width: 100%; height: 36px; padding-left: 14px; border: 1px solid var(--line); border-radius: 99px; background: var(--surface); box-shadow: var(--lift); color: var(--soft); transition: border-color .18s ease, background-color .18s ease, box-shadow .18s ease; }
-.filter > span { font-size: 12.5px; white-space: nowrap; }
-.filter select { min-height: 34px; height: 34px; max-width: 190px; padding-left: 7px; border: 0; border-radius: 99px; outline: 0 !important; background: none; box-shadow: none; color: var(--ink); font-weight: 500; cursor: pointer; }
-.filter:hover { border-color: var(--accent); box-shadow: 0 3px 8px rgb(16 24 40 / .08); } .filter:focus-within { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
-.filter.on { border-color: var(--accent); background: var(--accent-soft); color: var(--accent-ink); } .filter.on select { color: var(--accent-ink); }
-.filter button { display: grid; place-items: center; flex: none; width: 22px; height: 22px; margin: 0 7px 0 -4px; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--accent-ink); transition: background-color .18s ease, color .18s ease; } .filter button svg { width: 12px; height: 12px; stroke-width: 2.6; } .filter button:hover { background: var(--solid); color: #fff; }
-.seg { display: inline-flex; padding: 2px; border-radius: 8px; background: var(--sunk); border: 1px solid var(--line); }
-.seg button { border: 0; border-radius: 6px; background: none; min-height: 30px; padding: 0 11px; color: var(--soft); font-weight: 500; } .seg button[aria-pressed=true] { background: var(--surface); color: var(--ink); box-shadow: 0 1px 2px rgb(16 24 40 / .16); } :root[data-theme=dark] .seg button[aria-pressed=true] { background: var(--edge); }
-details { position: relative; } summary { list-style: none; cursor: pointer; } summary::-webkit-details-marker { display: none; }
-#colList { position: absolute; right: 0; top: 42px; z-index: 5; width: 240px; max-height: 340px; overflow: auto; padding: 6px; box-shadow: var(--pop); }
-#colList label { display: flex; gap: 9px; align-items: center; padding: 6px 8px; border-radius: 6px; } #colList label:hover { background: var(--sunk); }
-input[type=checkbox] { width: 16px; height: 16px; margin: 0; accent-color: var(--accent); }
-.scroll { overflow-x: auto; }
-table { width: 100%; border-collapse: collapse; }
-th { text-align: left; padding: 0; background: var(--bg); border-bottom: 1px solid var(--line); font-size: 12.5px; font-weight: 500; color: var(--soft); white-space: nowrap; }
-th button { border: 0; background: none; font-weight: 500; } th button, th > span { display: block; width: 100%; padding: 9px 12px; text-align: left; } th button:focus-visible { outline-offset: -2px; } th button:hover, th[aria-sort=ascending], th[aria-sort=descending] { color: var(--ink); }
-td { padding: 9px 12px; border-bottom: 1px solid var(--line); max-width: 230px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-variant-numeric: tabular-nums; }
-th:first-child button, th:first-child > span, td:first-child { padding-left: 16px; }
-tbody tr { cursor: pointer; } tbody tr:hover { background: var(--bg); } tbody tr:focus-visible { outline-offset: -2px; }
-.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(230px, 100%), 1fr)); gap: 12px; padding: 16px; border-bottom: 1px solid var(--line); }
-.card { display: grid; gap: 12px; align-content: start; padding: 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); text-align: left; min-width: 0; } .card:hover { border-color: var(--edge); background: var(--bg); } .card > span:not(.who):not(.row) { color: var(--soft); overflow: hidden; text-overflow: ellipsis; }
-.none { padding: 52px 16px; text-align: center; color: var(--soft); border-bottom: 1px solid var(--line); }
-.foot { padding: 10px 16px; color: var(--soft); font-variant-numeric: tabular-nums; } .foot .btn { color: var(--ink); min-height: 32px; }
-.clip { min-height: 28px; padding: 0 9px; font-size: 13px; }
-.when { padding-right: 12px; cursor: pointer; } .when b { min-width: 88px; margin: 0 8px 0 7px; color: var(--ink); font-weight: 500; text-align: left; white-space: nowrap; } .when svg { width: 16px; height: 16px; } .when:hover svg, .when[aria-expanded=true] svg { color: var(--accent); } .when[aria-expanded=true] { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
-#cal { position: fixed; z-index: 60; width: 308px; max-width: calc(100% - 16px); padding: 14px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); box-shadow: var(--pop); }
-#cal button { border: 0; background: none; color: var(--ink); cursor: pointer; transition: background-color .15s ease, color .15s ease; } #cal button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
-.calTop { display: flex; align-items: center; gap: 4px; margin-bottom: 8px; } .calTop .calTitle { flex: 1; min-height: 34px; padding: 0 10px; border-radius: 8px; font-weight: 600; text-align: left; } .calTop .calMove { display: grid; place-items: center; width: 34px; height: 34px; padding: 0; border-radius: 50%; } .calTop svg { width: 17px; height: 17px; } #cal .calTitle:hover, #cal .calMove:hover { background: var(--accent-soft); color: var(--accent-ink); }
-.calDays { display: grid; grid-template-columns: repeat(7, 1fr); row-gap: 2px; text-align: center; } .calDays > span { padding: 6px 0; color: var(--soft); font-size: 12px; font-weight: 500; }
-#cal .calDays button { height: 36px; padding: 0; border-radius: 9px; font-size: 13px; font-variant-numeric: tabular-nums; } #cal .calDays .out { color: var(--soft); opacity: .65; }
-#cal .calDays .mid { border-radius: 0; background: var(--accent-soft); color: var(--accent-ink); opacity: 1; } #cal .calDays .now { box-shadow: inset 0 0 0 1.5px var(--accent); font-weight: 600; }
-#cal .calDays button:hover, #cal .calMonths button:hover { background: var(--accent-soft); color: var(--accent-ink); } #cal .calDays .end, #cal .calDays .end:hover, #cal .calMonths .end, #cal .calMonths .end:hover { background: var(--solid); color: #fff; font-weight: 600; opacity: 1; }
-.calTitle::after { content: ''; display: inline-block; width: 6px; height: 6px; margin: 0 0 3px 9px; border: solid currentColor; border-width: 0 1.7px 1.7px 0; transform: rotate(45deg); }
-.calMonths { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; } #cal .calMonths button { height: 46px; border-radius: 9px; }
-.calFoot { display: flex; align-items: center; justify-content: space-between; margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--line); color: var(--soft); font-size: 12.5px; } #cal .calFoot button { padding: 6px 12px; border-radius: 99px; color: var(--accent-ink); font-weight: 500; } #cal .calFoot button:hover { background: var(--solid); color: #fff; } 
-
-/* dropdown lists in the dashboard's own colors; browsers without base-select keep their native list */
-@supports (appearance: base-select) {
-  select, ::picker(select) { appearance: base-select; }
-  select { position: relative; display: inline-block; padding-right: 32px; line-height: 34px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  select::picker-icon { content: ''; position: absolute; right: 13px; top: 12px; width: 7px; height: 7px; border: solid var(--soft); border-width: 0 1.7px 1.7px 0; transform: rotate(45deg); transition: transform .18s ease; }
-  select:open { border-color: var(--accent); } select:open::picker-icon { transform: translateY(4px) rotate(225deg); }
-  ::picker(select) { margin-top: 6px; min-width: anchor-size(width); max-width: min(340px, calc(100vw - 24px)); max-height: 320px; overflow: auto; padding: 6px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--ink); box-shadow: var(--pop); }
-  option { display: flex; align-items: center; min-height: 34px; padding: 6px 10px; border-radius: 6px; line-height: 1.45; cursor: pointer; }
-  option::checkmark { display: none; }
-  option[data-count]::after { content: attr(data-count); margin-left: auto; padding-left: 18px; font-size: 12px; font-weight: 400; opacity: .7; }
-  option:checked { background: var(--accent-soft); color: var(--accent-ink); font-weight: 500; }
-  option:hover, option:focus-visible { background: var(--solid); color: #fff; outline: 0; }
-}
-::selection { background: var(--solid); color: #fff; }
-
-/* record sheet */
-dialog { border: 1px solid var(--line); padding: 0; color: var(--ink); background: var(--surface); border-radius: 16px; width: min(720px, calc(100vw - 32px)); max-height: calc(100vh - 48px); overflow: hidden; box-shadow: var(--pop); }
-dialog[open] { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
-dialog::backdrop { background: rgb(10 13 18 / .5); }
-dialog header { display: flex; align-items: flex-start; gap: 16px; padding: 20px 24px; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; } dialog header > div { flex: 1; min-width: 0; }
-dialog h2 { font-size: 19px; } #detailTags { margin-top: 8px; }
-.facts { overflow: auto; padding: 20px 24px 24px; display: grid; gap: 24px; align-content: start; background: var(--surface); } .facts:focus-visible { outline-offset: -2px; }
-.facts h3 { font-size: 14px; margin-bottom: 6px; }
-dl { display: grid; grid-template-columns: minmax(110px, 32%) minmax(0, 1fr); } dl + dl { margin-top: 14px; }
-dt, dd { padding: 8px 0; border-top: 1px solid var(--line); overflow-wrap: anywhere; } dt { color: var(--soft); padding-right: 12px; }
-#files { width: min(900px, calc(100vw - 32px)); } #fileList { overflow: auto; padding: 20px 24px; display: grid; gap: 22px; } #fileList img { max-width: 100%; border-radius: 8px; } #fileList iframe { width: 100%; height: 64vh; border: 1px solid var(--line); border-radius: 8px; } #fileList b { display: block; margin-bottom: 8px; font-weight: 500; overflow-wrap: anywhere; } #fileList a { color: var(--accent-ink); }
-@media (prefers-reduced-motion: no-preference) { dialog[open] { animation: rise .16s ease-out; } @keyframes rise { from { opacity: 0; transform: translateY(8px); } } }
-
-/* hover and press */
-.btn, .text, .rail button, .kpi, .insights > .panel, .card, .exit, .dept, .dept i, .col, .col i, .seg button, tbody tr, tbody td, .face, th button, #colList label, input, select, .btn svg, .rail svg, .kpi b, .meter i { transition: background-color .18s ease, border-color .18s ease, color .18s ease, box-shadow .18s ease, transform .18s ease, opacity .18s ease; }
-@media (hover: hover) {
-  .btn:hover:not(:disabled) { box-shadow: 0 3px 8px rgb(16 24 40 / .1); }
-  .btn:hover:not(:disabled) svg { color: var(--accent); } .btn.solid:hover:not(:disabled) svg { color: inherit; }
-    .kpi:hover, .card:hover { border-color: var(--accent); box-shadow: var(--hover); }
-  .kpi[aria-pressed=true]:hover { box-shadow: 0 0 0 1px var(--accent), var(--hover); }
-  .kpi:hover b { color: var(--accent-ink); }
-  .insights > .panel:hover { border-color: var(--edge); box-shadow: var(--hover); }
-  .plot:hover .col i { opacity: .4; } .plot .col:hover i { opacity: 1; }
-  .dept:hover i { background: var(--accent-ink); }
-  .seg button:hover { color: var(--ink); }
-  tbody tr:hover { background: var(--accent-soft); } tbody tr:hover td:first-child { box-shadow: inset 3px 0 0 var(--accent); } tbody tr:hover .who b, .card:hover .who b, .exit:hover .who b { color: var(--accent-ink); }
-  th button:hover { background: var(--sunk); }
-  #colList label { cursor: pointer; }
-  input:not([type=checkbox]):hover, select:hover { border-color: var(--accent); }
-  select { cursor: pointer; }
-}
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .kpi:hover, .card:hover { transform: translateY(-3px); }
-  .btn.solid:hover:not(:disabled) { transform: translateY(-1px); }
-  .rail button:hover svg { transform: scale(1.12); }
-  #refresh:hover:not(:disabled) svg { transform: rotate(90deg); } #theme:hover svg { transform: rotate(-20deg); }
-  #export:hover:not(:disabled) svg, #awayExport:hover:not(:disabled) svg { transform: translateY(2px); }
-  tbody tr:hover .face, .card:hover .face, .exit:hover .face { transform: scale(1.08); }
-  .exit:hover { transform: translateX(3px); }
-}
-.btn:active:not(:disabled), .kpi:active, .card:active { transform: scale(.98); }
+/* login and admin */
+#gate { min-height: 100vh; display: grid; grid-template-columns: minmax(0, 400px); place-content: center; padding: 24px; }
+.signin { padding: 32px; } .signin h1 { font-size: 22px; margin: 20px 0 6px; }
+.signin form { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; margin: 20px 0 0; } .signin label { font-weight: 500; margin-top: 8px; } .signin label small { font-weight: 400; color: var(--soft); }
+.field { position: relative; } .field input { width: 100%; min-height: 40px !important; } .field input[type=password], .field input[data-secret] { padding-right: 62px; } .field .text { position: absolute; right: 12px; top: 8px; }
+.signin .btn { min-height: 40px; width: 100%; margin-top: 14px; } .signin .msg { margin-top: 16px; } .links { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 18px; }
+.tag.big { margin-top: 20px; }
+#frame { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; background: var(--bg); }
+#admin { max-width: 1120px; margin: 0 auto; padding: 24px; } #admin h1 { font-size: 20px; } #admin .msg { margin-bottom: 16px; }
+.adminTop { margin-bottom: 20px; } .adminTop p { color: var(--soft); }
+.box { margin-bottom: 20px; } .box > h2 { padding: 14px 16px; border-bottom: 1px solid var(--line); } .box > h2 .tag { margin-left: 6px; } .none { padding: 28px 16px; text-align: center; color: var(--soft); }
+.item { padding: 12px 16px; border-bottom: 1px solid var(--line); gap: 12px; transition: background-color .18s ease; } .item:last-child { border-bottom: 0; } .item:hover { background: var(--sunk); } .item .who { flex: 1 1 260px; } .item .when { flex: 0 1 220px; color: var(--soft); font-size: 12.5px; }
+.item .acts { justify-content: flex-end; min-width: 190px; margin-left: auto; } .btn.stop:hover:not(:disabled) { border-color: var(--bad); background: var(--bad-bg); color: var(--bad); }
+#history li { display: flex; gap: 12px; flex-wrap: wrap; padding: 8px 16px; border-bottom: 1px solid var(--line); } #history li:last-child { border-bottom: 0; } #history { margin: 0; padding: 0; list-style: none; max-height: 360px; overflow: auto; } #history time { color: var(--soft); min-width: 150px; }
+@media (max-width: 600px) { #gate { padding: 16px; } .signin { padding: 24px 20px; } #admin { padding: 16px; } .item .acts { min-width: 0; } }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
-.switching, .switching *, .switching *::before, .switching *::after { transition: none !important; }
-
-@media (max-width: 860px) {
-  #app { grid-template-columns: minmax(0, 1fr); align-content: start; }
-  .rail { position: static; height: auto; flex-direction: row; align-items: center; overflow-x: auto; padding: 8px 12px; } .brand { padding: 0 6px 0 0; } .brand span:last-child, .rail .gap, .rail .state, .rail svg:not(.mark svg), .rail .n { display: none; }
-  .rail button { padding: 0 5px; font-size: 12px; } .rail { padding: 8px; gap: 0; }
-  .top { position: static; padding: 10px 16px; } #refresh { width: 36px; padding: 0; } #refreshText { display: none; }
-  .content { padding: 16px 16px 32px; } .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } .kpi { padding: 12px; } .kpi b { font-size: 24px; } .insights { grid-template-columns: minmax(0, 1fr); }
-  .find { max-width: none; flex-basis: 100%; } #colList { position: fixed; inset: auto 16px 16px; width: auto; max-height: 60vh; } .signin { padding: 24px 20px; }
-}
 </style>
 </head>
 <body>
-
-<main id="login">
-  <div class="panel signin">
+<main id="gate">
+  <section class="panel signin" data-view="login" hidden>
     <span class="mark"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.500"/><path d="M3 20c.4-3.800 2.700-6 6-6s5.600 2.200 6 6M16 5a3.500 3.500 0 0 1 0 6.500M18 14.500c1.800.8 2.800 2.700 3 5.500"/></svg></span>
-    <h1>Sign in to People Desk</h1>
-    <p class="soft">Use your TMS token. It stays in this browser tab only.</p>
-    <form id="tokenForm" autocomplete="off">
-      <label for="token">Authentication token</label>
-      <div class="field"><input id="token" type="password" autocomplete="off" spellcheck="false"><button id="reveal" class="text" type="button">Show</button></div>
-      <label for="sessionid">Session ID <small>(needed for Leave and WFH)</small></label>
-      <div class="field"><input id="sessionid" type="text" autocomplete="off" spellcheck="false"></div>
-      <button id="check" class="btn solid" type="submit">Sign in</button>
+    <h1>Log in to People Desk</h1>
+    <p class="soft">Only people approved by the admin can log in.</p>
+    <form id="loginForm">
+      <label for="loginEmail">Company email</label>
+      <div class="field"><input id="loginEmail" type="email" autocomplete="username" required></div>
+      <label for="loginPassword">Password</label>
+      <div class="field"><input id="loginPassword" type="password" autocomplete="current-password" required><button class="text" type="button" data-show="loginPassword">Show</button></div>
+      <button class="btn solid" type="submit">Log in</button>
     </form>
-    <div id="loginMsg" class="msg" role="status" hidden></div>
-    <div class="or">or</div>
-    <button id="sample" class="btn" type="button">Look around with sample data</button>
-  </div>
+    <div class="msg" role="status" hidden></div>
+    <div class="links"><button class="text" data-to="signup">New here? Create account</button><button class="text" data-to="forgot">Forgot password?</button></div>
+  </section>
+
+  <section class="panel signin" data-view="signup" hidden>
+    <span class="mark"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.500"/><path d="M3 20c.4-3.800 2.700-6 6-6s5.600 2.200 6 6M16 5a3.500 3.500 0 0 1 0 6.500M18 14.500c1.800.8 2.800 2.700 3 5.500"/></svg></span>
+    <h1>Create your account</h1>
+    <p class="soft">Your name and company email are taken from TMS. The token is checked with TMS only and not saved. Use the office network or VPN.</p>
+    <form id="signupForm">
+      <label for="signupToken">1. TMS token</label>
+      <div class="field"><input id="signupToken" type="password" autocomplete="off" spellcheck="false" required><button class="text" type="button" data-show="signupToken">Show</button></div>
+      <label for="signupPassword">2. Choose a new password <small>(8 characters or more)</small></label>
+      <div class="field"><input id="signupPassword" type="password" autocomplete="new-password" minlength="8" maxlength="72" required><button class="text" type="button" data-show="signupPassword">Show</button></div>
+      <button class="btn solid" type="submit">Create account</button>
+    </form>
+    <div class="msg" role="status" hidden></div>
+    <div class="links"><button class="text" data-to="login">Back to log in</button></div>
+  </section>
+
+  <section class="panel signin" data-view="forgot" hidden>
+    <span class="mark"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.500"/><path d="M3 20c.4-3.800 2.700-6 6-6s5.600 2.200 6 6M16 5a3.500 3.500 0 0 1 0 6.500M18 14.500c1.800.8 2.800 2.700 3 5.500"/></svg></span>
+    <h1>Forgot your password?</h1>
+    <p class="soft">Ask the admin for a new one. Log in with it, then choose Change password to set your own.</p>
+    <button class="btn" data-to="login">Back to log in</button>
+  </section>
+
+  <section class="panel signin" data-view="password" hidden>
+    <span class="mark"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.500"/><path d="M3 20c.4-3.800 2.700-6 6-6s5.600 2.200 6 6M16 5a3.500 3.500 0 0 1 0 6.500M18 14.500c1.800.8 2.800 2.700 3 5.500"/></svg></span>
+    <h1>Change your password</h1>
+    <form id="passwordForm">
+      <label for="ownPassword">New password <small>(8 characters or more)</small></label>
+      <div class="field"><input id="ownPassword" type="password" autocomplete="new-password" minlength="8" maxlength="72" required><button class="text" type="button" data-show="ownPassword">Show</button></div>
+      <button class="btn solid" type="submit">Change password</button>
+    </form>
+    <div class="msg" role="status" hidden></div>
+    <div class="links"><button id="passwordBack" class="text">Back</button></div>
+  </section>
+
+  <section class="panel signin" data-view="wait" hidden>
+    <span class="mark"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.500"/><path d="M3 20c.4-3.800 2.700-6 6-6s5.600 2.200 6 6M16 5a3.500 3.500 0 0 1 0 6.500M18 14.500c1.800.8 2.800 2.700 3 5.500"/></svg></span>
+    <span id="waitTag" class="tag dot big"></span>
+    <h1 id="waitTitle"></h1>
+    <p id="waitText" class="soft"></p>
+    <button id="again" class="btn">Check again</button>
+    <div class="msg" role="status" hidden></div>
+    <div class="links"><button class="text" data-logout>Log out</button></div>
+  </section>
+
+  <section class="panel signin" data-view="token" hidden>
+    <span class="mark"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.500"/><path d="M3 20c.4-3.800 2.700-6 6-6s5.600 2.200 6 6M16 5a3.500 3.500 0 0 1 0 6.500M18 14.500c1.800.8 2.800 2.700 3 5.500"/></svg></span>
+    <h1>Enter your TMS details</h1>
+    <p class="soft">Logged in as <b id="tokenWho"></b>. These stay in this browser tab.</p>
+    <form id="tokenForm" autocomplete="off">
+      <label for="tmsToken">TMS token</label>
+      <div class="field"><input id="tmsToken" type="password" autocomplete="off" spellcheck="false" required><button class="text" type="button" data-show="tmsToken">Show</button></div>
+      <label for="tmsSession">Session ID <small>(needed for Leave and WFH)</small></label>
+      <div class="field"><input id="tmsSession" type="text" autocomplete="off" spellcheck="false"></div>
+      <button class="btn solid" type="submit">Open dashboard</button>
+    </form>
+    <div class="msg" role="status" hidden></div>
+    <div class="links"><button id="toAdmin" class="text" hidden>Admin page</button><button id="toPassword" class="text">Change password</button><button class="text" data-logout>Log out</button></div>
+  </section>
+
+  <section class="panel signin" data-view="busy" hidden><span class="mark"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.500"/><path d="M3 20c.4-3.800 2.700-6 6-6s5.600 2.200 6 6M16 5a3.500 3.500 0 0 1 0 6.500M18 14.500c1.800.8 2.800 2.700 3 5.500"/></svg></span><h1>People Desk</h1><p class="soft" role="status">Opening…</p></section>
 </main>
 
-<div id="app" hidden>
-  <nav class="rail" aria-label="Main">
-    <div class="brand"><span class="mark"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.500"/><path d="M3 20c.4-3.800 2.700-6 6-6s5.600 2.200 6 6M16 5a3.500 3.500 0 0 1 0 6.500M18 14.500c1.800.8 2.800 2.700 3 5.500"/></svg></span><span>People Desk</span></div>
-    <button data-go="users"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.500"/><path d="M3 20c.4-3.800 2.700-6 6-6s5.600 2.200 6 6M16 5a3.500 3.500 0 0 1 0 6.500M18 14.500c1.800.8 2.800 2.700 3 5.500"/></svg>People<span id="navCount" class="n"></span></button>
-    <button data-go="leave"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2.500"/><path d="M4 10h16M8.500 3v4M15.500 3v4M9.500 15h5"/></svg>Leave</button>
-    <button data-go="wfh"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 11 8-7 8 7v7.500A1.500 1.500 0 0 1 18.500 20h-13A1.500 1.500 0 0 1 4 18.500zM9.500 20v-6h5v6"/></svg>Work from home</button>
-    <span class="gap"></span>
-    <p id="tokenState" class="state"></p>
-    <button id="logout"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="m11 12 8-8M16 7l3 3"/></svg>Change token</button>
-  </nav>
-
-  <main class="stage">
-    <div class="top">
-      <div><h1 id="pageTitle"></h1><p id="pageSub"></p></div>
-      <button id="refresh" class="btn push" aria-label="Refresh"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.300-4L4 9M4 4v5h5M4 13a8 8 0 0 0 14.300 4L20 15M20 20v-5h-5"/></svg><span id="refreshText">Refresh</span></button>
-      <button id="theme" class="btn square"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.500A8 8 0 0 1 9.500 4 8 8 0 1 0 20 14.500z"/></svg></button>
-    </div>
-    <div class="content">
-      <div id="sampleNote" class="msg row" hidden><span>This is sample data, not your company. Sign in with your TMS token to see the real people.</span><button id="realData" class="btn push">Sign in for real data</button></div>
-
-      <section id="usersView" aria-label="People">
-        <div id="dashMsg" class="msg" role="status" hidden></div>
-        <div id="count" class="kpis"></div>
-        <div class="insights">
-          <section id="joinBox" class="panel"><header><div><h2>New joiners</h2><p id="joinSub"></p></div></header><div id="joins" class="plot"></div></section>
-          <section id="deptBox" class="panel"><header><div><h2 id="deptTitle"></h2><p>Select one to filter the list</p></div></header><div id="depts"></div></section>
-          <section id="exitBox" class="panel"><header><div><h2>Leaving next</h2><p>By last working day</p></div><button id="allNotice" class="text">View all</button></header><div id="exits"></div></section>
-        </div>
-        <section class="panel" aria-labelledby="listTitle">
-          <div class="tools row">
-            <h2 id="listTitle"></h2>
-            <div class="find"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.500"/><path d="m16 16 4.500 4.500"/></svg><input id="search" type="search" placeholder="Search name, email, team" aria-label="Search people"></div>
-            <span class="push"></span>
-            <span class="seg"><button id="asTable">Table</button><button id="asCards">Cards</button></span>
-            <details id="cols"><summary class="btn">Columns</summary><div id="colList" class="panel"></div></details>
-            <button id="export" class="btn solid"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7.500 11l4.500 4.500 4.500-4.500M5 20h14"/></svg>Export CSV</button>
-          </div>
-          <div id="filterRow" class="row"><span class="cap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg>Filters</span><div id="filters"></div><button id="clear" class="text">Clear filters</button><span id="matchCount" class="push" role="status"></span></div>
-          <div id="tableBox" class="scroll"><table><thead><tr id="head"></tr></thead><tbody id="body"></tbody></table></div>
-          <div id="cards" class="grid"></div>
-          <p id="empty" class="none" hidden></p>
-          <div class="foot row"><span id="range"></span><span class="push" id="page"></span><button id="prev" class="btn">Previous</button><button id="next" class="btn">Next</button></div>
-        </section>
-      </section>
-
-      <section id="awayView" hidden>
-        <div id="awayMsg" class="msg" role="status" hidden></div>
-        <section class="panel" aria-labelledby="pageTitle">
-          <div class="tools row dates">
-            <span class="seg"><button id="pickToday">Today</button><button id="pickWeek">This week</button></span>
-            <button id="awayFromBtn" type="button" class="filter when" data-for="awayFrom" aria-haspopup="dialog" aria-expanded="false"><span>From</span><b></b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6h14a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1zM4 10.5h16M8.5 3.5V8M15.5 3.5V8"/></svg></button><input id="awayFrom" type="date" hidden>
-            <button id="awayToBtn" type="button" class="filter when" data-for="awayTo" aria-haspopup="dialog" aria-expanded="false"><span>To</span><b></b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6h14a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1zM4 10.5h16M8.5 3.5V8M15.5 3.5V8"/></svg></button><input id="awayTo" type="date" hidden>
-            <div class="find"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.500"/><path d="m16 16 4.500 4.500"/></svg><input id="awaySearch" type="search" placeholder="Search name, subject, reason" aria-label="Search records"></div>
-            <button id="awayExport" class="btn solid push"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7.500 11l4.500 4.500 4.500-4.500M5 20h14"/></svg>Export CSV</button>
-          </div>
-          <div class="scroll"><table><thead><tr id="awayHead"></tr></thead><tbody id="awayBody"></tbody></table></div>
-          <p id="awayEmpty" class="none" hidden></p>
-          <div class="foot row"><span id="awayRange"></span><span class="push" id="awayPage"></span><button id="awayPrev" class="btn">Previous</button><button id="awayNext" class="btn">Next</button></div>
-        </section>
-      </section>
-    </div>
-  </main>
-</div>
-
-<dialog id="detail" aria-labelledby="detailName">
-  <header><span id="detailFace"></span><div><h2 id="detailName"></h2><p id="detailSub" class="soft"></p><div id="detailTags" class="row"></div></div><button class="btn" data-close>Close</button></header>
-  <div id="facts" class="facts" tabindex="0"></div>
-</dialog>
-<dialog id="files" aria-labelledby="filesTitle">
-  <header><div><h2 id="filesTitle"></h2><p id="filesSub" class="soft"></p></div><button class="btn" data-close>Close</button></header>
-  <div id="fileList"></div>
-</dialog>
+<main id="admin" hidden>
+  <div class="row adminTop"><div><h1>Who can use People Desk</h1><p id="adminSub"></p></div><button id="adminRefresh" class="btn push">Refresh</button><button id="adminBack" class="btn solid">Back to dashboard</button></div>
+  <div id="adminMsg" class="msg" role="status" hidden></div>
+  <section class="panel box"><h2>Waiting for approval <span id="pendingCount" class="tag warn"></span></h2><div id="pending"></div></section>
+  <section class="panel box"><h2>Everyone else</h2><div id="others"></div></section>
+  <section class="panel box"><h2>Recent activity</h2><ul id="history"></ul></section>
+</main>
+<iframe id="frame" title="People Desk" hidden></iframe>
 
 <script>
-/* People Desk: company directory, leave and WFH on top of the TMS APIs. No build step, no dependencies. */
-(function () {
-  'use strict'
-
+(() => {
+  // Both values are public by design. Access is decided on the server, never in this page.
+  const API = 'https://cmpagldjmzuxbjmlryfh.supabase.co', KEY = 'sb_publishable_m4Duvo0PCN52DDBMmqG_lA_hS91oSrq'
   const USERS_URL = 'https://tms-production-core-apis.cybercom.in/user/list/'
-  const FILES_BASE = 'https://tms-production-core-apis.cybercom.in/'
-  const LEAVE_BASE = 'https://tms-production-leave-apis.cybercom.in/'
-  const AWAY = {
-    leave: { path: 'leave/Teams', title: 'On leave', record: 'Leave', file: 'leave', empty: 'No one is on leave for these dates.' },
-    wfh: { path: 'wfh/Teams', title: 'Working from home', record: 'WFH', file: 'wfh', empty: 'No one is working from home on these dates.' }
-  }
-  const STORE = 'peopleDeskAuth'
-  const PAGE = 25
-  const TIMEOUT = 30000
-  const DAY = 86400000
-
+  const LOGIN = 'peopleDeskLogin', TMS = 'peopleDeskAuth'
   const $ = id => document.getElementById(id)
-  const S = {}
-  function resetState() {
-    Object.assign(S, {
-      auth: null, sample: false, section: 'users', users: [], columns: [], visible: [], filters: {}, statusKey: null, deptKey: null,
-      view: 'all', layout: S.layout || 'table', sortKey: null, sortDir: 1, page: 1, away: { leave: null, wfh: null }, awayPage: 1
-    })
-  }
-  let epoch = 0          // goes up on every sign-in or sign-out, so late replies are ignored
-  let awayRequest = 0
+  const store = { get(k) { try { return JSON.parse(sessionStorage.getItem(k)) } catch (e) { return null } }, set(k, v) { try { v ? sessionStorage.setItem(k, JSON.stringify(v)) : sessionStorage.removeItem(k) } catch (e) { /* storage blocked */ } } }
+  let session = store.get(LOGIN), me = null, turn = 0
 
-  /* ---------- values ---------- */
+  try { const t = localStorage.getItem('peopleDeskTheme'); document.documentElement.dataset.theme = t || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') } catch (e) { /* light */ }
 
-  const isObj = v => v !== null && typeof v === 'object' && !Array.isArray(v)
-  const words = k => String(k).replace(/([a-z0-9])([A-Z])/g, '$1 $2').toLowerCase().split(/[^a-z0-9]+/).filter(Boolean)
-  const flat = k => words(k).join('')
-  const LABELS = {
-    full_name: 'Name', dob: 'Date of birth', emails: 'Email', departments: 'Department', technologies: 'Technology', is_active: 'Account',
-    user_with_role: 'System role', team_lead: 'Team lead ID', team_lead_name: 'Team lead', project_manager: 'Project manager ID',
-    project_manager_name: 'Project manager', workdetails: 'Work details', joining_date: 'Joined', relieving_date: 'Last day', notice_days_left: 'Notice left', linkedin: 'LinkedIn'
-  }
-  function label(k) {
-    if (Object.hasOwn(LABELS, k)) return LABELS[k]
-    const w = words(k).join(' ').replace(/\bid\b/g, 'ID')
-    return w ? w[0].toUpperCase() + w.slice(1) : String(k)
-  }
-  const isSecret = k => /passw|passcode|pwd|token|secret|session|apikey|privatekey|credential/.test(flat(k)) || words(k).some(w => /^(otp|pin|hash|salt|mpin)$/.test(w))
-  // Drops password/token style fields at every level, so they never reach the page or a CSV.
-  function clean(v) {
-    if (Array.isArray(v)) return v.map(clean)
-    if (!isObj(v)) return v
-    return Object.fromEntries(Object.entries(v).filter(([k]) => !isSecret(k)).map(([k, x]) => [k, clean(x)]))
-  }
-  const indiaDay = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kolkata', year: 'numeric', month: '2-digit', day: '2-digit' })
-  const pretty = new Intl.DateTimeFormat('en-GB', { timeZone: 'UTC', day: 'numeric', month: 'short', year: 'numeric' })
-  const today = () => indiaDay.format(new Date())
-  const shift = (iso, n) => new Date(Date.parse(iso) + n * DAY).toISOString().slice(0, 10)
-  function day(v) {
-    const d = v ? new Date(v) : null
-    return d && !isNaN(d) ? indiaDay.format(d) : ''
-  }
-  function nameOf(v) {
-    return text(v.name || v.full_name || v.fullName || v.title || v.label || v.email ||
-      [v.first_name || v.firstName || v.firstname, v.last_name || v.lastName || v.lastname].filter(Boolean).join(' ') ||
-      (isObj(v.user_role) ? nameOf(v.user_role) : ''))
-  }
-  function text(v) {
-    if (v === null || v === undefined) return ''
-    if (typeof v === 'boolean') return v ? 'Yes' : 'No'
-    if (Array.isArray(v)) return v.map(text).filter(Boolean).join(', ')
-    if (isObj(v)) return nameOf(v) || Object.values(v).map(text).filter(Boolean).join(', ')
-    if (typeof v === 'string' && /^\d{4}-\d\d-\d\dT\d\d:\d\d/.test(v)) return day(v) || v
-    return String(v)
-  }
-  // text() with dates written as "31 Dec 2026". Sorting and CSV keep the plain date.
-  function show(v) {
-    const t = text(v)
-    return /^\d{4}-\d\d-\d\d$/.test(t) && !isNaN(Date.parse(t)) ? pretty.format(new Date(t)) : t
-  }
-  const list = v => Array.isArray(v) ? v.map(text) : [text(v)]
-
-  // On notice: last day is today or later, and the person has not rejoined after it.
-  function addNotice(u) {
-    if (u.first_name && !u.full_name && !u.name) u.full_name = nameOf(u)
-    if (!isObj(u.workdetails)) return u
-    const last = day(u.workdetails.relievingDate), back = day(u.workdetails.reJoiningDate), now = today()
-    u.joining_date = day(u.workdetails.joiningDate)
-    u.relieving_date = last
-    u.notice_days_left = last && last >= now && !(back && back > last) ? Math.round((Date.parse(last) - Date.parse(now)) / DAY) : ''
-    return u
-  }
-  const onNotice = u => typeof u.notice_days_left === 'number'
-  function accountState(v) {
-    const s = text(v).toLowerCase()
-    if (/^(1|yes|true|active|enabled)$/.test(s)) return 'active'
-    if (/^(0|no|false|inactive|in-active|disabled|deactivated)$/.test(s)) return 'inactive'
-    return 'other'
-  }
-
-  /* ---------- API ---------- */
-
-  function fail(type, msg) { return Object.assign(new Error(msg), { type }) }
-  async function request(url, options) {
-    const abort = new AbortController(), timer = setTimeout(() => abort.abort(), TIMEOUT)
-    let res, raw, json = null
-    try {
-      res = await fetch(url, { credentials: 'omit', cache: 'no-store', signal: abort.signal, ...options })
-      raw = await res.text()
-    } catch (e) {
-      throw fail('network', 'Could not reach TMS. Check your connection. If this page is open in a preview window, open the file in Chrome or Edge instead: previews block TMS.')
-    } finally { clearTimeout(timer) }
-    try { json = JSON.parse(raw) } catch (e) { /* handled below */ }
-    if (res.status === 401 || (json && Number(json.status || json.statusCode) === 401)) throw fail('auth', 'This token is wrong or has expired. Enter a new one.')
-    if (!res.ok || !json || json.success === false) {
-      throw fail('api', 'TMS returned an error (' + res.status + ')' + (json && typeof json.message === 'string' ? ': ' + json.message : '.'))
-    }
+  class Problem extends Error { constructor(code, message) { super(message); this.code = code } }
+  async function send(path, body, jwt) {
+    let res
+    try { res = await fetch(API + path, { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: KEY, ...(jwt ? { 'x-session': jwt } : {}) }, body: JSON.stringify(body) }) }
+    catch (e) { throw new Problem('network', 'Could not reach the login server. Check your internet and try again.') }
+    const json = await res.json().catch(() => null)
+    if (!res.ok || !json) throw new Problem(json && (json.error_code || json.error) || 'server', json && json.message || 'Something went wrong. Try again.')
     return json
   }
-  const fetchUsers = (token, scheme) => request(USERS_URL, { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: scheme + token }, body: '{}' })
-  // TMS does not document the header format, so try both and keep the one that works.
-  async function detectScheme(token) {
-    try { return { scheme: 'Bearer ', json: await fetchUsers(token, 'Bearer ') } } catch (first) {
-      if (first.type === 'network') throw first
-      try { return { scheme: '', json: await fetchUsers(token, '') } } catch (second) { throw first.type === 'auth' ? second : first }
-    }
+  function keep(s) { session = s && { access: s.access_token, refresh: s.refresh_token, until: Date.now() + s.expires_in * 1000 }; store.set(LOGIN, session) }
+  let renewing = null
+  async function jwt() {
+    if (!session) throw new Problem('session', 'Log in first.')
+    if (session.until - Date.now() > 60000) return session.access
+    renewing = renewing || send('/auth/v1/token?grant_type=refresh_token', { refresh_token: session.refresh }).then(keep, e => { if (e.code !== 'network') throw new Problem('session', 'Your login has ended. Log in again.'); throw e }).finally(() => { renewing = null })
+    await renewing
+    return session.access
   }
-  function userIdFrom(token) {
-    try {
-      const part = token.split('.')[1].replace(/-/g, '+').replace(/_/g, '/')
-      const p = JSON.parse(atob(part + '==='.slice((part.length + 3) % 4)))
-      return p.id || p.user_id || p.userId || ''
-    } catch (e) { return '' }
-  }
-  // The largest list of objects near the top of a response.
+  const ask = async (action, body) => send('/functions/v1/access', { ...body, action }, await jwt())
+  const askOpenly = (action, body) => send('/functions/v1/access', { ...body, action })
+
+  /* ---------- TMS: who does this token belong to? ---------- */
+  const isObj = v => typeof v === 'object' && v !== null && !Array.isArray(v)
+  const str = v => typeof v === 'string' || typeof v === 'number' ? String(v).trim() : ''
   function findList(node, depth = 0) {
     if (Array.isArray(node)) return !node.length || node.some(isObj) ? node.filter(isObj) : null
     if (!isObj(node) || depth > 3) return null
     return Object.values(node).map(v => findList(v, depth + 1)).filter(Boolean).reduce((a, b) => !a || b.length > a.length ? b : a, null)
   }
-  function findTotal(node, depth = 0) {
-    if (!isObj(node) || depth > 3) return 0
-    return Math.max(0, ...Object.entries(node).map(([k, v]) =>
-      /^(total|count|total_?(count|records?|users?|items?|rows?))$/i.test(k) && Number(v) > 0 ? Number(v) : isObj(v) ? findTotal(v, depth + 1) : 0))
-  }
-
-  /* ---------- drawing helpers ---------- */
-
-  function el(tag, props, ...kids) {
-    const n = document.createElement(tag)
-    for (const [k, v] of Object.entries(props || {})) {
-      if (k === 'class') n.className = v
-      else if (k in n) n[k] = v
-      else n.setAttribute(k, v)
+  async function tmsOwner(token) {
+    if (!token || !/^[\x21-\x7e]+$/.test(token)) throw new Problem('token', 'The token has spaces or invalid characters. Copy it again.')
+    let list = null, scheme = ''
+    for (scheme of ['Bearer ', '']) {
+      let res
+      try { res = await fetch(USERS_URL, { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: scheme + token }, body: '{}' }) }
+      catch (e) { throw new Problem('network', 'Could not reach TMS. Connect to the office network or VPN and try again.') }
+      if (res.status >= 500) throw new Problem('tms', 'TMS has a problem right now. Try again in a minute.')
+      list = res.ok ? findList(await res.json().catch(() => null)) : null
+      if (list && list.length) break
     }
-    n.append(...kids.filter(k => k !== null && k !== undefined))
-    return n
+    if (!list || !list.length) throw new Problem('token', 'TMS did not accept this token. Copy a new one from TMS and try again.')
+    let id = ''
+    try { const part = token.split('.')[1].replace(/-/g, '+').replace(/_/g, '/'), p = JSON.parse(atob(part + '==='.slice((part.length + 3) % 4))); id = str(p.id) || str(p.user_id) || str(p.userId) } catch (e) { /* not a readable token */ }
+    if (!id) throw new Problem('token', 'Your user ID could not be read from this token.')
+    const u = list.find(x => str(x.id) === id) || list.find(x => str(x.user_id) === id)
+    if (!u) throw new Problem('not_listed', 'Your name is not in the TMS people list. Ask the admin.')
+    const emails = [u.cybercom_email, u.email, u.emails].flat().map(x => str(x).toLowerCase()).filter(x => x.includes('@'))
+    return { id, scheme, emails, name: str(u.full_name) || [str(u.first_name), str(u.last_name)].filter(Boolean).join(' ') || emails[0] || 'User ' + id, employeeId: str(u.employee_id) }
   }
+
+  /* ---------- views ---------- */
   function note(node, type, msg) { node.hidden = !msg; node.className = 'msg ' + type; node.textContent = msg || '' }
-  function face(name, big) {
-    const p = name.split(/\s+/).filter(Boolean)
-    const sum = [...name].reduce((n, c) => n + c.charCodeAt(0), 0)
-    return el('span', { class: 'face f' + sum % 6 + (big ? ' big' : ''), 'aria-hidden': 'true' }, ((p[0] || '?')[0] + (p.length > 1 ? p[p.length - 1][0] : '')).toUpperCase())
+  function show(view, type, msg) {
+    $('gate').hidden = false; $('admin').hidden = true; $('frame').hidden = true
+    document.querySelectorAll('[data-view]').forEach(v => {
+      v.hidden = v.dataset.view !== view
+      if (v.hidden) return
+      const box = v.querySelector('.msg')
+      if (box) note(box, type || 'info', msg)
+      const first = [...v.querySelectorAll('input')].find(i => !i.value) || v.querySelector('button')
+      if (first) first.focus()
+    })
   }
-  const who = (name, sub) => el('span', { class: 'who' }, face(name), el('span', null, el('b', null, name), sub ? el('small', null, sub) : null))
-  const tag = (t, cls) => el('span', { class: 'tag ' + cls }, t)
-  const noticeTag = u => tag(u.notice_days_left === 0 ? 'Last day today' : u.notice_days_left + (u.notice_days_left === 1 ? ' day' : ' days'), u.notice_days_left <= 7 ? 'bad' : 'warn')
-  function accountTag(v) {
-    const s = accountState(v)
-    return tag(s === 'active' ? 'Active' : s === 'inactive' ? 'Inactive' : text(v), 'dot ' + (s === 'active' ? 'ok' : ''))
+  function clearSecrets() {
+    document.querySelectorAll('input[data-secret], input[type=password]').forEach(i => { i.value = ''; i.type = 'password' })
+    document.querySelectorAll('[data-show]').forEach(b => { b.textContent = 'Show' })
+    $('tmsSession').value = ''
   }
-  function requestTag(v) {
-    const t = text(v), w = t.toLowerCase()
-    return tag(t.charAt(0).toUpperCase() + t.slice(1).toLowerCase(),
-      'dot ' + (/reject|declin|cancel|disapprov|unapprov/.test(w) ? 'bad' : /pend|request|await/.test(w) ? 'warn' : /approv|accept|grant/.test(w) ? 'ok' : ''))
+  function closeFrame() { $('frame').hidden = true; $('frame').removeAttribute('srcdoc'); $('frame').src = 'about:blank' }
+  function logOut(type, msg) {
+    turn++
+    const old = session
+    keep(null); store.set(TMS, null); me = null
+    clearSecrets(); closeFrame(); $('pending').replaceChildren(); $('others').replaceChildren(); $('history').replaceChildren()
+    if (old) fetch(API + '/auth/v1/logout?scope=local', { method: 'POST', headers: { apikey: KEY, Authorization: 'Bearer ' + old.access } }).catch(() => {})
+    show('login', type, msg)
   }
-  const emailOf = u => { const e = u.cybercom_email || u.emails || u.email; return text(Array.isArray(e) ? e[0] : e) }
-  function openRow(tr, open) {
-    tr.tabIndex = 0
-    tr.onclick = open
-    tr.onkeydown = e => { if (e.key === 'Enter' && e.target === tr) open() }
-    return tr
+  const WAIT = {
+    pending: ['warn', 'Waiting', 'Waiting for approval', 'Your request has reached the admin. You can open the dashboard after it is approved.'],
+    rejected: ['bad', 'Not approved', 'Your request was not approved', 'Ask the admin if you think this is a mistake.'],
+    blocked: ['bad', 'Blocked', 'Your access was stopped', 'Ask the admin if you still need the dashboard.']
   }
-  function pager(prefix, total, page, noun) {
-    const ids = prefix ? [prefix + 'Range', prefix + 'Page', prefix + 'Prev', prefix + 'Next'] : ['range', 'page', 'prev', 'next']
-    const pages = Math.max(1, Math.ceil(total / PAGE)), at = Math.min(page, pages), start = (at - 1) * PAGE
-    $(ids[0]).textContent = total ? (start + 1) + '–' + Math.min(start + PAGE, total) + ' of ' + total.toLocaleString() : '0 ' + noun
-    $(ids[1]).textContent = 'Page ' + at + ' of ' + pages
-    $(ids[2]).disabled = at <= 1
-    $(ids[3]).disabled = at >= pages
-    return { at, start }
+  function showWait(status) {
+    const w = WAIT[status] || WAIT.pending
+    store.set(TMS, null); closeFrame()
+    $('waitTag').className = 'tag dot big ' + w[0]; $('waitTag').textContent = w[1]; $('waitTitle').textContent = w[2]; $('waitText').textContent = w[3]
+    show('wait')
   }
-  function saveCsv(name, head, rows) {
-    const cell = v => {
-      if (/^[=+\-@\t\r]/.test(v) && !/^[+-]?[\d\s.()-]+$/.test(v)) v = "'" + v   // stops Excel running it as a formula
-      return '"' + v.replace(/"/g, '""') + '"'
-    }
-    const url = URL.createObjectURL(new Blob(['\ufeff' + [head, ...rows].map(r => r.map(cell).join(',')).join('\r\n')], { type: 'text/csv;charset=utf-8' }))
-    el('a', { href: url, download: (S.sample ? 'sample-' : '') + name + '.csv' }).click()
-    setTimeout(() => URL.revokeObjectURL(url), 1000)
+  // Decides where a problem leaves the person.
+  function trouble(e, box) {
+    if (e.code === 'session') return logOut('bad', e.message)
+    if (WAIT[e.code]) return showWait(e.code)
+    note(box, 'bad', e.message)
   }
 
-  /* ---------- sign in / out ---------- */
-
-  function signOut(type, msg) {
-    epoch++
-    resetState()
-    try { sessionStorage.removeItem(STORE) } catch (e) { /* storage blocked */ }
-    document.querySelectorAll('dialog[open]').forEach(d => d.close())
-    for (const id of ['count', 'joins', 'exits', 'depts', 'filters', 'head', 'body', 'cards', 'colList', 'awayHead', 'awayBody', 'facts', 'fileList']) $(id).replaceChildren()
-    for (const id of ['token', 'sessionid', 'search', 'awaySearch']) $(id).value = ''
-    $('awayFrom').value = $('awayTo').value = today()
-    showDates()
-    $('token').type = 'password'; $('reveal').textContent = 'Show'
-    $('check').disabled = false
-    $('app').hidden = true; $('login').hidden = false
-    note($('loginMsg'), type, msg)
-    $('token').focus()
-  }
-  async function signIn(token, sessionId) {
-    const mine = ++epoch
-    $('check').disabled = true
-    note($('loginMsg'), 'info', 'Checking token…')
+  /* ---------- steps ---------- */
+  async function enter() {
+    const mine = ++turn
+    show('busy')
     try {
-      const { json, scheme } = await detectScheme(token)
-      if (mine !== epoch) return
-      openApp(json)
-      S.auth = { token, scheme, sessionId, userId: userIdFrom(token) }
-      try { sessionStorage.setItem(STORE, JSON.stringify(S.auth)) } catch (e) { /* kept in memory only */ }
-      $('token').value = $('sessionid').value = ''
-      note($('loginMsg'), 'info', '')
+      const got = await ask('me')
+      if (mine !== turn) return
+      me = got
+      if (me.status !== 'approved') return showWait(me.status)
+      const saved = store.get(TMS)
+      saved && saved.token && saved.userId ? await openDashboard(saved, true) : askToken()
     } catch (e) {
-      if (mine !== epoch) return
-      if (e.type === 'auth') signOut('bad', e.message)
-      else note($('loginMsg'), 'bad', e.type ? e.message : 'Could not show the people list: ' + e.message)
-    } finally { if (mine === epoch) $('check').disabled = false }
-  }
-  function busy(on) { $('refresh').disabled = on; $('refreshText').textContent = on ? 'Refreshing…' : 'Refresh' }
-  async function reloadUsers() {
-    if (S.sample) return openApp(sampleUsers())
-    const mine = epoch
-    busy(true)
-    try {
-      const json = await fetchUsers(S.auth.token, S.auth.scheme)
-      if (mine === epoch) openApp(json)
-    } catch (e) {
-      if (mine !== epoch) return
-      if (e.type === 'auth') signOut('bad', e.message)
-      else note($($('app').hidden ? 'loginMsg' : 'dashMsg'), 'bad', e.message)
-    } finally { busy(false) }
-  }
-  function openApp(json) {
-    const found = findList(json)
-    if (!found) throw fail('api', 'The token works, but TMS sent no people list.')
-    S.users = found.map(clean).map(addNotice)
-    pickColumns()
-    S.page = 1
-    $('login').hidden = true; $('app').hidden = false
-    $('sampleNote').hidden = !S.sample
-    $('tokenState').textContent = S.sample ? 'Sample data' : 'Token is active'
-    $('tokenState').classList.toggle('sample', S.sample)
-    $('navCount').textContent = S.users.length.toLocaleString()
-    const total = findTotal(json)
-    note($('dashMsg'), 'info', total > S.users.length ? 'TMS reports ' + total + ' people but returned ' + S.users.length + '. Counts, search and export cover only those returned.' : '')
-    drawCount(); drawJoins(); drawExits(); drawFilters(); drawColumnPicker(); drawPeople(); drawNav()
-  }
-
-  /* ---------- people ---------- */
-
-  const RANK = [/^(name|fullname|username|displayname)$/, /^firstname$/, /^lastname$/, /^(employeeid|employeecode|empid|empcode)$/, /email/, /^(mobile|phone|contact)/, /department/, /designation/, /role/, /^(status|isactive|active)$/]
-  function rank(k) {
-    const i = RANK.findIndex(r => r.test(flat(k)))
-    return i > -1 ? i : /^(id|uuid)$|createdat|updatedat|deletedat|image|avatar|photo/.test(flat(k)) ? 99 : 50
-  }
-  function pickColumns() {
-    const keys = [...new Set(S.users.flatMap(u => Object.keys(u)))], had = S.columns.length > 0
-    S.columns = keys.map((k, i) => [k, rank(k), i]).sort((a, b) => a[1] - b[1] || a[2] - b[2]).map(x => x[0])
-    S.visible = had ? S.columns.filter(k => S.visible.includes(k)) : []
-    if (!S.visible.length) {
-      let filled = S.columns.filter(k => S.users.some(u => text(u[k]) !== ''))
-      if (filled.includes('full_name')) filled = filled.filter(k => k !== 'first_name' && k !== 'last_name')
-      const best = ['full_name', 'employee_id', 'departments', 'designation', 'team_lead_name', 'joining_date', 'is_active'].filter(k => filled.includes(k))
-      S.visible = (best.length > 3 ? best : filled).slice(0, 10)
+      if (mine !== turn) return
+      if (e.code === 'session') logOut('bad', e.message)
+      else if (WAIT[e.code]) showWait(e.code)
+      else if (me) askToken('bad', e.message)
+      else { $('waitTag').className = 'tag dot big bad'; $('waitTag').textContent = 'No answer'; $('waitTitle').textContent = 'Could not check your access'; $('waitText').textContent = e.message; show('wait') }
     }
-    S.statusKey = S.columns.find(k => /^(isactive|active)$/.test(flat(k))) || S.columns.find(k => /^(status|userstatus)$/.test(flat(k))) || null
-    S.deptKey = S.columns.find(k => /^departments?(name)?$/.test(flat(k))) || null
-    if (!S.columns.includes(S.sortKey)) S.sortKey = null
   }
-  const inView = (u, v) => v === 'all' || (v === 'notice' ? onNotice(u) : S.statusKey !== null && accountState(u[S.statusKey]) === v)
-  const hasStatus = () => S.users.some(u => inView(u, 'active') || inView(u, 'inactive'))
-  const hasNotice = () => S.users.some(u => isObj(u.workdetails))
-  const VIEWS = { all: 'Everyone', active: 'Active', inactive: 'Inactive', notice: 'On notice' }
+  function askToken(type, msg) {
+    store.set(TMS, null); closeFrame(); clearSecrets()
+    $('tokenWho').textContent = me.email; $('toAdmin').hidden = !me.admin
+    show('token', type, msg)
+  }
+  async function openDashboard(auth, resumed) {
+    const mine = turn
+    const { html } = await ask('open', { tms_user_id: String(auth.userId), resumed })
+    if (mine !== turn) return
+    store.set(TMS, auth)
+    clearSecrets()
+    $('frame').srcdoc = html
+    $('gate').hidden = true; $('admin').hidden = true; $('frame').hidden = false
+    $('frame').focus()
+  }
+  // The dashboard inside the frame talks to this page through these.
+  window.peopleDeskGate = {
+    get email() { return me ? me.email : '' },
+    get admin() { return !!(me && me.admin) },
+    askToken: (type, msg) => { turn++; askToken(type, msg) },
+    openAdmin,
+    logOut: () => logOut('info', '')
+  }
+  // Blocking someone also closes a dashboard that is already open.
+  async function recheck() {
+    if (!me || !session) return
+    const mine = turn
+    try { const got = await ask('me'); if (mine !== turn) return; me = got; if (me.status !== 'approved') { turn++; showWait(me.status) } }
+    catch (e) { if (mine === turn && e.code === 'session') logOut('bad', e.message) }
+  }
+  setInterval(recheck, 120000)
 
-  function drawCount() {
-    const views = ['all', ...(hasStatus() ? ['active', 'inactive'] : []), ...(hasNotice() ? ['notice'] : [])]
-    if (!views.includes(S.view)) S.view = 'all'
-    $('count').replaceChildren(...views.map(v => {
-      const n = S.users.filter(u => inView(u, v)).length, pct = S.users.length ? n / S.users.length * 100 : 0
-      const bar = el('i')
-      bar.style.setProperty('--w', pct + '%')
-      const b = el('button', { class: 'panel kpi', onclick: () => setView(v) }, el('span', { class: 'cap' }, VIEWS[v]), el('b', null, n.toLocaleString()),
-        el('small', null, v === 'all' ? 'people in this list' : (n && pct < 1 ? '<1' : Math.round(pct)) + '% of everyone'), el('span', { class: 'meter' }, bar))
-      b.dataset.view = v
-      return b
-    }))
+  /* ---------- admin ---------- */
+  const when = iso => iso ? new Date(iso).toLocaleString('en-GB', { timeZone: 'Asia/Kolkata', day: 'numeric', month: 'short', year: 'numeric', hour: 'numeric', minute: '2-digit', hour12: true }) : 'Never'
+  function el(tag, cls, ...kids) { const n = document.createElement(tag); if (cls) n.className = cls; n.append(...kids); return n }
+  const TAG = { approved: ['ok', 'Approved'], pending: ['warn', 'Waiting'], rejected: ['bad', 'Rejected'], blocked: ['bad', 'Blocked'] }
+  function person(p) {
+    const face = el('span', 'face f' + [...p.full_name].reduce((a, c) => a + c.codePointAt(0), 0) % 6, p.full_name.split(/\s+/).filter(Boolean).slice(0, 2).map(w => [...w][0]).join('').toUpperCase())
+    const acts = el('span', 'row acts')
+    const act = (label, status, cls) => { const b = el('button', 'btn ' + cls, label); b.setAttribute('aria-label', label + ' ' + p.full_name); b.onclick = () => decide(p, status, acts); acts.append(b) }
+    const extra = (label, run) => { const b = el('button', 'btn stop', label); b.setAttribute('aria-label', label + ' for ' + p.full_name); b.onclick = () => run(p, acts); acts.append(b) }
+    if (p.is_admin) acts.append(el('span', 'tag', 'Admin'))
+    else if (p.status === 'pending') { act('Approve', 'approved', 'solid'); act('Reject', 'rejected', 'stop') }
+    else if (p.status === 'approved') { extra('New password', newPassword); act('Block', 'blocked', 'stop') }
+    else { act('Approve', 'approved', ''); extra('Remove', removePerson) }
+    const t = TAG[p.status]
+    return el('div', 'item row', el('div', 'who', face, el('span', '', el('b', '', p.full_name), el('small', '', p.email + (p.employee_id ? ', ' + p.employee_id : '')))),
+      el('span', 'when', p.status === 'pending' ? 'Asked ' + when(p.requested_at) : 'Last opened: ' + when(p.last_seen_at)), el('span', 'tag dot ' + t[0], t[1]), acts)
   }
-  function setView(v) {
-    if ((v === 'notice') !== (S.view === 'notice')) { S.sortKey = v === 'notice' ? 'relieving_date' : null; S.sortDir = 1 }   // soonest to leave first
-    S.view = v; S.page = 1
-    drawPeople()
+  async function decide(p, status, acts) {
+    acts.querySelectorAll('button').forEach(b => { b.disabled = true })
+    try { await ask('decide', { user_id: p.user_id, status }); await drawAdmin(p.full_name + ': ' + TAG[status][1].toLowerCase() + '.') }
+    catch (e) { acts.querySelectorAll('button').forEach(b => { b.disabled = false }); trouble(e, $('adminMsg')) }
   }
-  // People who joined in each of the last 12 months, this month included.
-  function drawJoins() {
-    const [y, m] = today().split('-').map(Number), short = new Intl.DateTimeFormat('en-GB', { timeZone: 'UTC', month: 'short' }), long = new Intl.DateTimeFormat('en-GB', { timeZone: 'UTC', month: 'long', year: 'numeric' })
-    const months = Array.from({ length: 12 }, (_, i) => { const d = new Date(Date.UTC(y, m - 12 + i, 1)); return { d, key: d.toISOString().slice(0, 7), n: 0 } })
-    const now = today()
-    S.users.forEach(u => { const hit = u.joining_date && u.joining_date <= now && months.find(x => x.key === u.joining_date.slice(0, 7)); if (hit) hit.n++ })
-    $('joinBox').hidden = !S.users.some(u => u.joining_date)
-    const total = months.reduce((a, x) => a + x.n, 0), max = Math.max(...months.map(x => x.n)), step = [1, 2, 5, 10, 20, 25, 50, 100, 200, 250, 500, 1000, 2000, 5000].find(s => s * 4 >= max) || max, top = Math.max(step, Math.ceil(max / step) * step)
-    $('joinSub').textContent = total.toLocaleString() + (total === 1 ? ' person' : ' people') + ' in the last 12 months'
-    const lines = []
-    for (let v = 0; v <= top; v += step) { const l = el('div', { class: 'line' }, el('span', null, v.toLocaleString())); l.style.bottom = 'calc(24px + (100% - 24px) * ' + v / top + ')'; lines.push(l) }
-    $('joins').replaceChildren(...lines, ...months.map((x, i) => {
-      const words = long.format(x.d) + ': ' + x.n + ' joined'
-      const c = el('div', { class: 'col' + (i < 2 ? ' first' : ''), tabIndex: 0, role: 'img', 'aria-label': words }, el('i'), i % 2 ? el('span', null, short.format(x.d)) : null, el('em', null, words))
-      c.style.setProperty('--h', x.n / top * 100 + '%')
-      return c
-    }))
+  async function guarded(acts, run) {
+    acts.querySelectorAll('button').forEach(b => { b.disabled = true })
+    try { await drawAdmin(await run()) }
+    catch (e) { acts.querySelectorAll('button').forEach(b => { b.disabled = false }); trouble(e, $('adminMsg')) }
+    scrollTo(0, 0)
   }
-  function drawExits() {
-    const leaving = S.users.filter(onNotice).sort((a, b) => a.notice_days_left - b.notice_days_left)
-    $('exitBox').hidden = !hasNotice()
-    $('allNotice').hidden = !leaving.length
-    $('exits').replaceChildren(...(leaving.length ? leaving.slice(0, 5).map(u => el('button', { class: 'exit', onclick: () => openPerson(u) }, who(nameOf(u) || 'User', show(u.relieving_date)), noticeTag(u))) : [el('p', { class: 'soft' }, 'No one is on notice period.')]))
+  function newPassword(p, acts) {
+    if (confirm('Give ' + p.full_name + ' a new password? The old one stops working.')) guarded(acts, async () => 'New password for ' + p.full_name + ': ' + (await ask('newpassword', { user_id: p.user_id })).password + '  Tell them in person. It is shown only once.')
   }
-  function drawFilters() {
-    const old = S.filters, counts = new Map()
-    S.filters = {}
-    if (S.deptKey) S.users.forEach(u => new Set(list(u[S.deptKey]).filter(Boolean)).forEach(d => counts.set(d, (counts.get(d) || 0) + 1)))
-    const top = [...counts].sort((a, b) => b[1] - a[1]).slice(0, 8)
-    $('deptBox').hidden = top.length < 2
-    $('deptTitle').textContent = counts.size > 8 ? 'Largest departments' : 'Departments'
-    $('depts').replaceChildren(...top.map(([d, n]) => {
-      const bar = el('i')
-      bar.style.setProperty('--w', Math.max(2, n / top[0][1] * 100) + '%')
-      const b = el('button', { class: 'dept', title: d + ': ' + n + ' people', onclick: () => setFilter(S.deptKey, S.filters[S.deptKey] === d ? '' : d) }, el('span', null, d), bar, el('span', null, n.toLocaleString()))
-      b.dataset.dept = d
-      return b
-    }))
-    const keys = S.columns.filter(k => (k === S.statusKey && !hasStatus()) || (/department|designation|role/.test(flat(k)) && !/id$/.test(flat(k)))).slice(0, 6)
-    $('filters').replaceChildren()
-    for (const k of keys) {
-      const values = [...new Set(S.users.flatMap(u => list(u[k])))].filter(Boolean).sort()
-      if (values.length < 2 || values.length > 200) continue
-      if (values.includes(old[k])) S.filters[k] = old[k]
-      const select = el('select', { onchange: () => setFilter(k, select.value) }, new Option('All', ''), ...values.map(v => {
-        const o = new Option(v, v)
-        o.dataset.count = S.users.filter(u => list(u[k]).includes(v)).length
-        return o
-      }))
-      select.dataset.key = k
-      select.setAttribute('aria-label', 'Filter by ' + label(k))
-      const remove = el('button', { type: 'button', title: 'Remove this filter', 'aria-label': 'Remove ' + label(k) + ' filter', onclick: () => { setFilter(k, ''); select.focus() } })
-      remove.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>'
-      $('filters').append(el('div', { class: 'filter' }, el('span', { 'aria-hidden': 'true' }, label(k)), select, remove))
+  function removePerson(p, acts) {
+    if (confirm('Remove the account of ' + p.full_name + '? They can ask for access again.')) guarded(acts, async () => { await ask('remove', { user_id: p.user_id }); return p.full_name + ' was removed.' })
+  }
+  async function drawAdmin(msg) {
+    const { people, history } = await ask('list')
+    const waiting = people.filter(p => p.status === 'pending'), rest = people.filter(p => p.status !== 'pending')
+    $('pendingCount').textContent = waiting.length; $('pendingCount').hidden = !waiting.length
+    $('adminSub').textContent = people.filter(p => p.status === 'approved').length + ' approved, ' + waiting.length + ' waiting'
+    $('pending').replaceChildren(...(waiting.length ? waiting.map(person) : [el('p', 'none', 'No one is waiting.')]))
+    $('others').replaceChildren(...(rest.length ? rest.map(person) : [el('p', 'none', 'No one yet.')]))
+    $('history').replaceChildren(...history.map(h => el('li', '', el('time', '', when(h.at)), el('span', '', h.email + ': ' + h.action + (h.by_email ? ' by ' + h.by_email : '')))))
+    note($('adminMsg'), 'info', msg)
+  }
+  async function openAdmin() {
+    $('gate').hidden = true; $('frame').hidden = true; $('admin').hidden = false
+    $('adminBack').textContent = $('frame').hasAttribute('srcdoc') ? 'Back to dashboard' : 'Back'
+    note($('adminMsg'), 'info', 'Loading…')
+    try { await drawAdmin('') } catch (e) { trouble(e, $('adminMsg')) }
+    if (!$('admin').hidden) $('adminBack').focus()
+  }
+  $('adminRefresh').onclick = openAdmin
+  $('adminBack').onclick = () => { if ($('frame').hasAttribute('srcdoc')) { $('admin').hidden = true; $('frame').hidden = false } else askToken() }
+  $('toAdmin').onclick = openAdmin
+  $('toPassword').onclick = () => { clearSecrets(); show('password') }
+  $('passwordBack').onclick = () => askToken()
+
+  /* ---------- forms ---------- */
+  function form(id, run) {
+    $(id).onsubmit = async e => {
+      e.preventDefault()
+      const box = $(id).parentNode.querySelector('.msg'), button = $(id).querySelector('[type=submit]')
+      if (button.disabled) return
+      button.disabled = true; note(box, 'info', 'Checking…')
+      try { await run() } catch (err) { trouble(err, box) } finally { button.disabled = false }
     }
-    // A department picked from the bars stays picked after a refresh even when it has no dropdown.
-    if (S.deptKey && counts.has(old[S.deptKey])) S.filters[S.deptKey] = old[S.deptKey]
   }
-  function setFilter(k, v) { S.filters[k] = v; S.page = 1; drawPeople() }
-  function drawColumnPicker() {
-    $('colList').replaceChildren(...S.columns.map(k => {
-      const box = el('input', { type: 'checkbox', checked: S.visible.includes(k) })
-      box.onchange = () => { S.visible = S.columns.filter(c => c === k ? box.checked : S.visible.includes(c)); drawPeople() }
-      return el('label', null, box, label(k))
-    }))
-  }
-  // The notice view always shows the last day, whatever columns are picked.
-  function shownColumns() {
-    if (S.view !== 'notice') return S.visible
-    const extra = ['relieving_date', 'notice_days_left'], rest = S.visible.filter(k => !extra.includes(k))
-    return [...rest.slice(0, 1), ...extra, ...rest.slice(1)]
-  }
-  function matching() {
-    const q = $('search').value.trim().toLowerCase()
-    const rows = S.users.filter(u => inView(u, S.view) && Object.entries(S.filters).every(([k, v]) => !v || list(u[k]).includes(v)) &&
-      (!q || S.columns.some(k => text(u[k]).toLowerCase().includes(q))))
-    if (S.sortKey) rows.sort((a, b) => {
-      const x = text(a[S.sortKey]), y = text(b[S.sortKey])
-      return !x || !y ? (x ? -1 : y ? 1 : 0) : S.sortDir * x.localeCompare(y, undefined, { numeric: true, sensitivity: 'base' })   // blanks always last
-    })
-    return rows
-  }
-  function personCell(u, k) {
-    const v = u[k], full = show(v), td = el('td', { title: full })
-    if (k === 'notice_days_left' && onNotice(u)) td.append(noticeTag(u))
-    else if (k === S.statusKey && full) td.append(accountTag(v))
-    else if (/^(name|fullname)$/.test(flat(k)) && full) td.append(who(full, emailOf(u)))
-    else if (Array.isArray(v) && v.length > 1) td.append(text(v[0]) + ' ', tag('+' + (v.length - 1), ''))
-    else td.textContent = full || '–'
-    return td
-  }
-  function drawPeople() {
-    const rows = matching(), { at, start } = pager('', rows.length, S.page, 'people'), shown = rows.slice(start, start + PAGE), cols = shownColumns()
-    S.page = at
-    document.querySelectorAll('#count button').forEach(b => b.setAttribute('aria-pressed', b.dataset.view === S.view))
-    document.querySelectorAll('#depts button').forEach(b => b.setAttribute('aria-pressed', S.filters[S.deptKey] === b.dataset.dept))
-    document.querySelectorAll('#filters select').forEach(s => {
-      const v = S.filters[s.dataset.key] || ''
-      s.value = v
-      s.parentNode.classList.toggle('on', v !== '')
-      s.nextElementSibling.hidden = v === ''
-    })
-    $('filterRow').hidden = !$('filters').children.length
-    $('matchCount').textContent = rows.length.toLocaleString() + ' of ' + S.users.length.toLocaleString() + ' people'
-    $('clear').hidden = !Object.values(S.filters).some(Boolean)
-    $('listTitle').textContent = VIEWS[S.view]
-    const cards = S.layout === 'cards', noColumns = !cards && !cols.length
-    $('asTable').setAttribute('aria-pressed', !cards); $('asCards').setAttribute('aria-pressed', cards)
-    $('tableBox').hidden = cards; $('cards').hidden = !cards || !rows.length; $('cols').hidden = cards
-
-    const focused = document.activeElement && document.activeElement.dataset.sort
-    $('head').replaceChildren(...cols.map(k => {
-      const on = S.sortKey === k
-      const b = el('button', { onclick: () => { S.sortDir = on ? -S.sortDir : 1; S.sortKey = k; drawPeople() } }, label(k) + (on ? (S.sortDir > 0 ? ' ▲' : ' ▼') : ''))
-      b.dataset.sort = k
-      return el('th', { 'aria-sort': on ? (S.sortDir > 0 ? 'ascending' : 'descending') : 'none' }, b)
-    }))
-    if (focused) [...$('head').querySelectorAll('button')].find(b => b.dataset.sort === focused)?.focus()
-    $('body').replaceChildren(...(cards || noColumns ? [] : shown.map(u => openRow(el('tr', null, ...cols.map(k => personCell(u, k))), () => openPerson(u)))))
-    $('cards').replaceChildren(...(cards ? shown.map(u => el('button', { class: 'card', onclick: () => openPerson(u) },
-      who(nameOf(u) || 'User', text(u.designation) || emailOf(u)), el('span', null, S.deptKey ? text(u[S.deptKey]) || '–' : emailOf(u)),
-      el('span', { class: 'row' }, S.statusKey && text(u[S.statusKey]) ? accountTag(u[S.statusKey]) : null, onNotice(u) ? noticeTag(u) : null))) : []))
-    $('empty').hidden = rows.length > 0 && !noColumns
-    $('empty').textContent = noColumns && rows.length ? 'No columns are selected. Pick at least one from Columns.' : S.view === 'notice' && !S.users.some(onNotice) ? 'No one is on notice period.' : 'No one matches your search and filters.'
-    $('export').disabled = !rows.length || !cols.length
-  }
-
-  /* ---------- record sheet ---------- */
-
-  function facts(obj, keys) {
-    const dl = el('dl')
-    for (const k of keys) {
-      const v = k === S.statusKey && text(obj[k]) ? accountTag(obj[k]).textContent : show(obj[k])
-      if (v) dl.append(el('dt', null, label(k)), el('dd', null, v))
+  const email = id => $(id).value.trim().toLowerCase()
+  form('loginForm', async () => {
+    try { keep(await send('/auth/v1/token?grant_type=password', { email: email('loginEmail'), password: $('loginPassword').value })) }
+    catch (e) {
+      if (e.code === 'network') throw e
+      if (/rate_limit/.test(e.code)) throw new Problem('wait', 'Too many tries. Wait a few minutes and try again.')
+      throw new Problem('login', 'Wrong email or password. Use your company email. No account yet? Choose Create account.')
     }
-    return dl.children.length ? dl : null
-  }
-  const isNested = v => isObj(v) || (Array.isArray(v) && v.some(isObj))
-  function openSheet({ name, sub, tags, title, record, plain, nested }) {
-    $('detailFace').replaceChildren(face(name, true))
-    $('detailName').textContent = name
-    $('detailSub').textContent = sub
-    $('detailTags').replaceChildren(...tags)
-    const block = (heading, parts) => { parts = parts.filter(Boolean); return parts.length ? el('section', null, el('h3', null, heading), ...parts) : null }
-    $('facts').replaceChildren(...[block(title, [facts(record, plain)]), ...nested.map(k =>
-      block(label(k), [].concat(record[k]).map(x => isObj(x) ? facts(x, Object.keys(x)) : show(x) ? el('p', null, show(x)) : null)))].filter(Boolean))
-    $('detail').showModal()
-    $('detail').scrollTop = $('facts').scrollTop = 0
-  }
-  function openPerson(u) {
-    const tags = []
-    if (S.statusKey && text(u[S.statusKey])) tags.push(accountTag(u[S.statusKey]))
-    if (onNotice(u)) tags.push(tag(u.notice_days_left ? 'Leaves in ' + noticeTag(u).textContent : 'Last day today', u.notice_days_left <= 7 ? 'bad' : 'warn'))
-    openSheet({
-      name: nameOf(u) || 'User', sub: [text(u.designation), text(u.employee_id)].filter(Boolean).join(', '), tags, title: 'Profile', record: u,
-      plain: S.columns.filter(k => !isNested(u[k]) && !['full_name', 'joining_date', 'relieving_date', 'notice_days_left'].includes(k)),
-      nested: S.columns.filter(k => isNested(u[k]))
-    })
-  }
-
-  /* ---------- leave and WFH ---------- */
-
-  const awayUser = r => isObj(r.user) ? r.user : r
-  const awayName = r => nameOf(awayUser(r)) || 'User'
-  const awaySub = r => [text(awayUser(r).designation), text(awayUser(r).employee_id)].filter(Boolean).join(', ')
-  const awaySubject = r => (isObj(r.leaveSubject) && text(r.leaveSubject.title)) || text(r.leave_subject_text || r.wfh_subject)
-  const SLOTS = { FD: 'Full day', HD: 'Half day', '1H': 'First half', '2H': 'Second half' }
-  const slotText = v => SLOTS[text(v).toUpperCase()] || text(v)
-  const filesOf = r => (Array.isArray(r.attachments) ? r.attachments : []).map(x => text(isObj(x) ? x.path || x.url || x.file : x)).filter(Boolean)
-  const fileUrl = p => /^https?:\/\//i.test(p) ? p : FILES_BASE + encodeURI(p.replace(/^\/+/, '')).replace(/#/g, '%23').replace(/\?/g, '%3F')
-  function fileName(p) { const n = p.split('/').pop() || p; try { return decodeURIComponent(n) } catch (e) { return n } }
-
-  function awayRange() {
-    const from = $('awayFrom').value || today(), to = $('awayTo').value || from
-    return from > to ? { from: to, to: from } : { from, to }
-  }
-  function awayColumns(rows) {
-    const keys = [...new Set(rows.flatMap(r => Object.keys(r)))]
-    const find = (...res) => { for (const re of res) { const k = keys.find(x => re.test(flat(x))); if (k) return k } return '' }
-    const slot = find(/^leavefromslot$/, /^fromslot$/, /slot/), days = find(/^noofdays$/, /^(days|totaldays|numberofdays|duration)$/)
-    const reason = find(/^description$/, /^(leave)?reason$/, /^remark$/, /^comments?$/), status = find(/^status$/, /status/)
-    const from = find(/^fromdate$/) || 'from_date', to = find(/^todate$/) || 'to_date'
-    const plan = [{ label: 'Person', get: awayName, draw: r => who(awayName(r), awaySub(r)) }]
-    if (rows.some(r => awaySubject(r))) plan.push({ label: 'Subject', get: awaySubject })
-    if (slot) plan.push({ label: 'Type', get: r => slotText(r[slot]) })
-    plan.push({ label: 'From', get: r => show(r[from]) }, { label: 'To', get: r => show(r[to]) })
-    if (days) plan.push({ label: 'Days', get: r => text(r[days]) })
-    plan.push({ label: 'Attachment', get: r => filesOf(r).map(fileUrl).join(' '), draw: r => filesOf(r).length ? fileButton(r) : '–' })
-    if (reason) plan.push({ label: 'Reason', get: r => text(r[reason]) })
-    if (status) plan.push({ label: 'Status', get: r => text(r[status]), draw: r => text(r[status]) ? requestTag(r[status]) : '–' })
-    return { plan, reason, status }
-  }
-  function fileButton(r) {
-    const n = filesOf(r).length
-    const b = el('button', { class: 'btn clip', title: filesOf(r).map(fileName).join(', '), onclick: e => { e.stopPropagation(); openFiles(r) } }, n > 1 ? 'View ' + n : 'View')
-    return b
-  }
-  function openFiles(r) {
-    const files = filesOf(r)
-    $('filesTitle').textContent = 'Attachments from ' + awayName(r)
-    $('filesSub').textContent = files.length + (files.length === 1 ? ' file' : ' files')
-    $('fileList').replaceChildren(...files.map(p => {
-      const url = fileUrl(p), name = fileName(p)
-      return el('div', null, el('b', null, name),
-        S.sample ? el('p', { class: 'soft' }, 'Sample records have no real file behind them.')
-          : /\.(jpe?g|png|gif|webp|bmp|svg|heic|avif)$/i.test(p) ? el('img', { src: url, alt: name })
-          : /\.pdf$/i.test(p) ? el('iframe', { src: url, title: name })
-          : el('a', { href: url, download: name, target: '_blank', rel: 'noopener noreferrer' }, 'Download ' + name))
-    }))
-    $('files').showModal()
-  }
-  function awayRows() {
-    const d = S.away[S.section]
-    if (!d || !d.rows) return []
-    const q = $('awaySearch').value.trim().toLowerCase()
-    return d.rows.filter(r => !q || [awayName(r), awaySubject(r), text(r[d.cols.reason])].some(t => t.toLowerCase().includes(q)))
-      .sort((a, b) => awayName(a).localeCompare(awayName(b), undefined, { sensitivity: 'base' }))
-  }
-  async function loadAway(which, force) {
-    const { from, to } = awayRange(), key = from + '|' + to, cached = S.away[which]
-    const put = (rows, error) => { S.away[which] = { key, rows, error, cols: awayColumns(rows) }; if (S.section === which) drawAway() }
-    if (S.sample) return put(sampleAway(which, from, to))
-    if (!S.auth.sessionId) return put([], 'Leave and WFH need your TMS Session ID. Choose Change token and enter both.')
-    if (!S.auth.userId) return put([], 'Your user ID could not be read from this token. Choose Change token and enter it again.')
-    if (!force && cached && cached.key === key && cached.rows && !cached.error) return drawAway()
-    const mine = epoch, ask = ++awayRequest
-    const current = () => mine === epoch && ask === awayRequest
-    S.away[which] = { key, loading: true }
-    drawAway(); busy(true)
-    try {
-      const json = await request(LEAVE_BASE + AWAY[which].path, {
-        method: 'GET', headers: { Authorization: S.auth.scheme + S.auth.token, from_date: from, to_date: to, sessionid: S.auth.sessionId, user_id: String(S.auth.userId), id: '' }
-      })
-      if (current()) put((findList(json) || []).map(clean))
-    } catch (e) {
-      if (!current()) return
-      if (e.type === 'auth') signOut('bad', e.message)
-      else put([], e.type ? e.message : 'Could not show these records: ' + e.message)
-    } finally { if (current() || mine !== epoch) busy(false) }
-  }
-  function drawAway() {
-    const conf = AWAY[S.section], d = S.away[S.section], { from, to } = awayRange(), now = today(), nice = x => pretty.format(new Date(x))
-    $('pageTitle').textContent = conf.title
-    $('pageSub').textContent = (from === to ? nice(from) : nice(from) + ' to ' + nice(to))
-    const [monday, sunday] = thisWeek()
-    $('pickToday').setAttribute('aria-pressed', from === now && to === now)
-    $('pickWeek').setAttribute('aria-pressed', from === monday && to === sunday)
-    const ready = d && d.rows, rows = awayRows(), { at, start } = pager('away', rows.length, S.awayPage, 'records')
-    S.awayPage = at
-    note($('awayMsg'), 'bad', ready ? d.error : '')
-    $('awayHead').replaceChildren(...(ready && rows.length ? d.cols.plan.map(c => el('th', null, el('span', null, c.label))) : []))
-    $('awayBody').replaceChildren(...rows.slice(start, start + PAGE).map(r => openRow(el('tr', null, ...d.cols.plan.map(c =>
-      c.draw ? el('td', null, c.draw(r)) : el('td', { title: c.get(r) }, c.get(r) || '–'))), () => openAway(r))))
-    $('awayEmpty').hidden = rows.length > 0
-    $('awayEmpty').textContent = !ready ? 'Loading…' : d.error ? 'Records could not be loaded.' : d.rows.length ? 'No records match your search.' : conf.empty
-    $('awayExport').disabled = !rows.length
-  }
-  function openAway(r) {
-    const { status } = S.away[S.section].cols, hidden = /historylog|leaveapproval|approvedrequiredfrom|approvedby|attachments/
-    openSheet({
-      name: awayName(r), sub: awaySub(r), tags: status && text(r[status]) ? [requestTag(r[status])] : [], title: AWAY[S.section].record + ' details', record: r,
-      plain: Object.keys(r).filter(k => !isNested(r[k])), nested: Object.keys(r).filter(k => isNested(r[k]) && !hidden.test(flat(k)))
-    })
-  }
-  function thisWeek() {
-    const now = today(), monday = shift(now, -((new Date(now).getUTCDay() + 6) % 7))
-    return [monday, shift(monday, 6)]
-  }
-  function showDates() {
-    for (const id of ['awayFrom', 'awayTo']) $(id + 'Btn').querySelector('b').textContent = new Date($(id).value + 'T00:00:00Z').toLocaleDateString('en-GB', { timeZone: 'UTC', day: 'numeric', month: 'short', year: 'numeric' })
-  }
-  function setDates(from, to) { $('awayFrom').value = from; $('awayTo').value = to; showDates(); S.awayPage = 1; loadAway(S.section, true) }
-
-  function drawNav() {
-    document.querySelectorAll('[data-go]').forEach(b => b.dataset.go === S.section ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'))
-    $('usersView').hidden = S.section !== 'users'
-    $('awayView').hidden = S.section === 'users'
-    if (S.section === 'users') { $('pageTitle').textContent = 'People'; $('pageSub').textContent = S.sample ? 'Sample people list' : 'People list from TMS' }
-  }
-  function go(section) {
-    if (section === S.section) return
-    S.section = section; S.awayPage = 1; $('awaySearch').value = ''
-    drawNav()
-    if (section !== 'users') loadAway(section)
-  }
-
-  /* ---------- sample data (invented; only used after "Look around with sample data") ---------- */
-
-  function sampleUsers() {
-    const first = ['Aarav', 'Diya', 'Kabir', 'Meera', 'Rohan', 'Isha', 'Vivaan', 'Nisha', 'Arjun', 'Tara', 'Dev', 'Kavya'], last = ['Sample', 'Demo', 'Example', 'Test', 'Mock', 'Placeholder']
-    const depts = [['Engineering', 'Software Engineer'], ['Quality Assurance', 'QA Engineer'], ['Engineering', 'Senior Engineer'], ['Design', 'UI Designer'], ['Human Resources', 'HR Executive'], ['Engineering', 'Tech Lead'], ['Support', 'Support Analyst'], ['Quality Assurance', 'Senior QA'], ['Finance', 'Accountant']]
-    const leaving = { 3: 0, 11: 4, 17: 6, 24: 12, 30: 21, 38: 27, 45: 29, 52: 44, 60: 75 }
-    return { data: Array.from({ length: 72 }, (_, i) => {
-      const [dept, role] = depts[i % 9], f = first[i % 12], l = last[Math.floor(i / 12)]
-      return {
-        id: i + 1, first_name: f, last_name: l, employee_id: 'S-' + (1001 + i), cybercom_email: (f + '.' + l).toLowerCase() + '@example.com',
-        departments: i % 14 === 0 ? [{ name: dept }, { name: 'Operations' }] : [{ name: dept }], designation: role, team_lead_name: first[(i * 5) % 12] + ' Sample', is_active: i % 10 !== 9,
-        workdetails: { joiningDate: i < 34 ? shift('2019-01-07', i * 71) : shift(today(), -((i * i * 7) % 340)), relievingDate: i in leaving ? shift(today(), leaving[i]) : null }
-      }
-    }) }
-  }
-  function sampleAway(which, from, to) {
-    const people = sampleUsers().data, status = ['approved', 'pending', 'approved', 'rejected'], leave = which === 'leave'
-    return Array.from({ length: leave ? 14 : 31 }, (_, i) => {
-      const start = shift(today(), (i * 3) % 9 - 3), end = shift(start, i % 3)
-      return {
-        id: i + 1, user: people[(i * 5 + (leave ? 1 : 2)) % 72], [leave ? 'leave_subject_text' : 'wfh_subject']: leave ? ['Family function', 'Medical', 'Personal work'][i % 3] : ['Internet at home', 'Travel', 'Health'][i % 3],
-        from_slot: ['FD', 'FD', '1H', '2H'][i % 4], from_date: start, to_date: end, no_of_days: i % 3 + 1, attachments: leave && i % 5 === 1 ? [{ path: 'sample/note.pdf' }] : [],
-        description: 'Sample reason ' + (i + 1), status: status[i % 4]
-      }
-    }).filter(r => r.from_date <= to && r.to_date >= from)
-  }
-
-  /* ---------- events ---------- */
-
-  $('tokenForm').onsubmit = e => {
-    e.preventDefault()
-    const token = $('token').value.trim().replace(/^authorization:\s*/i, '').replace(/^bearer\s+/i, '').trim(), session = $('sessionid').value.trim()
-    if (!token) return note($('loginMsg'), 'bad', 'Enter your token first.')
-    if (![token, session].every(v => /^[\x21-\x7e]*$/.test(v))) return note($('loginMsg'), 'bad', 'The token or Session ID has spaces or invalid characters. Copy it again.')
-    signIn(token, session)
-  }
-  $('reveal').onclick = () => {
-    const hidden = $('token').type === 'password'
-    $('token').type = hidden ? 'text' : 'password'
-    $('reveal').textContent = hidden ? 'Hide' : 'Show'
-  }
-  $('sample').onclick = () => { epoch++; resetState(); S.sample = true; $('check').disabled = false; $('token').value = $('sessionid').value = ''; note($('loginMsg'), 'info', ''); openApp(sampleUsers()) }
-  $('logout').onclick = $('realData').onclick = () => signOut('info', '')
-  $('refresh').onclick = () => S.section === 'users' ? reloadUsers() : loadAway(S.section, true)
-  document.querySelectorAll('[data-go]').forEach(b => { b.onclick = () => go(b.dataset.go) })
-  $('search').oninput = () => { S.page = 1; drawPeople() }
-  $('allNotice').onclick = () => setView('notice')
-  $('clear').onclick = () => { S.filters = {}; S.page = 1; drawPeople() }
-  $('asTable').onclick = () => { S.layout = 'table'; drawPeople() }
-  $('asCards').onclick = () => { S.layout = 'cards'; drawPeople() }
-  $('prev').onclick = () => { S.page--; drawPeople() }
-  $('next').onclick = () => { S.page++; drawPeople() }
-  $('export').onclick = () => { const c = shownColumns(); saveCsv(S.view === 'notice' ? 'people-on-notice' : 'people', c.map(label), matching().map(u => c.map(k => text(u[k])))) }
-  $('pickToday').onclick = () => setDates(today(), today())
-  $('pickWeek').onclick = () => setDates(...thisWeek())
-  // Keep the range valid: the date just changed wins, and the other one follows it.
-  $('awayFrom').onchange = () => { const from = $('awayFrom').value || today(), to = $('awayTo').value; setDates(from, to < from ? from : to) }
-  $('awayTo').onchange = () => { const to = $('awayTo').value || $('awayFrom').value, from = $('awayFrom').value; setDates(from > to ? to : from, to) }
-  $('awaySearch').oninput = () => { S.awayPage = 1; drawAway() }
-  $('awayPrev').onclick = () => { S.awayPage--; drawAway() }
-  $('awayNext').onclick = () => { S.awayPage++; drawAway() }
-  $('awayExport').onclick = () => {
-    const { plan } = S.away[S.section].cols, { from, to } = awayRange()
-    saveCsv(AWAY[S.section].file + '-' + from + '_' + to, plan.map(c => c.label), awayRows().map(r => plan.map(c => c.get(r))))
-  }
-  document.querySelectorAll('dialog').forEach(d => {
-    d.onclick = e => { if (e.target === d) d.close() }
-    d.querySelector('[data-close]').onclick = () => d.close()
+    clearSecrets(); store.set(TMS, null)
+    await enter()
   })
-  $('files').addEventListener('close', () => $('fileList').replaceChildren())
-  document.addEventListener('click', e => { if (!$('cols').contains(e.target)) $('cols').open = false })
+  form('signupForm', async () => {
+    const owner = await tmsOwner($('signupToken').value.trim()), mail = owner.emails[0]
+    if (!mail) throw new Problem('mismatch', 'TMS has no email for you. Ask the admin.')
+    await askOpenly('signup', { email: mail, password: $('signupPassword').value, name: owner.name, employee_id: owner.employeeId, tms_user_id: owner.id })
+    $('loginEmail').value = mail; clearSecrets()
+    show('login', 'info', 'Thanks, ' + owner.name + '. Your account was created. Your login email is ' + mail + '. You can open the dashboard after the admin approves you.')
+  })
+  form('passwordForm', async () => {
+    await ask('password', { password: $('ownPassword').value })
+    askToken('info', 'Password changed. Use the new one next time.')
+  })
+  form('tokenForm', async () => {
+    const token = $('tmsToken').value.trim(), sessionId = $('tmsSession').value.trim()
+    if (!/^[\x21-\x7e]*$/.test(sessionId)) throw new Problem('token', 'The Session ID has spaces or invalid characters. Copy it again.')
+    const owner = await tmsOwner(token)
+    await openDashboard({ token, scheme: owner.scheme, sessionId, userId: owner.id }, false)
+  })
+  document.querySelectorAll('input[type=password]').forEach(i => { i.dataset.secret = '' })
+  document.querySelectorAll('[data-show]').forEach(b => { b.onclick = () => { const i = $(b.dataset.show), hide = i.type === 'text'; i.type = hide ? 'password' : 'text'; b.textContent = hide ? 'Show' : 'Hide' } })
+  document.querySelectorAll('[data-to]').forEach(b => { b.onclick = () => { clearSecrets(); show(b.dataset.to) } })
+  document.querySelectorAll('[data-logout]').forEach(b => { b.onclick = () => logOut('info', '') })
+  $('again').onclick = enter
 
-  document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('cols').open) { $('cols').open = false; $('cols').firstElementChild.focus() } })
-
-  function setTheme(t) {
-    // swap every color at once: hundreds of table cells fading together looks washed out
-    const root = document.documentElement
-    root.classList.add('switching')
-    root.dataset.theme = t
-    void getComputedStyle(root).color
-    setTimeout(() => root.classList.remove('switching'), 60)
-    $('theme').title = t === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'
-    $('theme').setAttribute('aria-label', $('theme').title)
-  }
-  let theme = null
-  try { theme = localStorage.getItem('peopleDeskTheme') } catch (e) { /* storage blocked */ }
-  setTheme(theme === 'dark' ? 'dark' : 'light')
-  $('theme').onclick = () => {
-    const t = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'
-    setTheme(t)
-    try { localStorage.setItem('peopleDeskTheme', t) } catch (e) { /* storage blocked */ }
-  }
-
-  // The browser's own calendar cannot be styled, so the two dates share this one.
-  const cal = el('div', { id: 'cal', role: 'dialog' })
-  cal.hidden = true
-  document.body.append(cal)
-  let calBtn = null, calDay = '', calMonths = false
-  const utc = iso => new Date(iso + 'T00:00:00Z'), isoOf = d => d.toISOString().slice(0, 10)
-  const dayText = (iso, o) => utc(iso).toLocaleDateString('en-GB', { timeZone: 'UTC', ...o })
-  const addDays = (iso, n) => { const d = utc(iso); d.setUTCDate(d.getUTCDate() + n); return isoOf(d) }
-  function addMonths(iso, n) {
-    const d = utc(iso), day = d.getUTCDate()
-    d.setUTCDate(1); d.setUTCMonth(d.getUTCMonth() + n)
-    d.setUTCDate(Math.min(day, new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1, 0)).getUTCDate()))
-    return isoOf(d)
-  }
-  function placeCal() {
-    const r = calBtn.getBoundingClientRect(), w = cal.offsetWidth, height = cal.offsetHeight, below = r.bottom + 8
-    cal.style.left = Math.max(8, Math.min(r.left, document.documentElement.clientWidth - w - 8)) + 'px'
-    cal.style.top = (below + height <= innerHeight - 8 ? below : Math.max(8, r.top - height - 8)) + 'px'
-  }
-  function closeCal(refocus) {
-    if (!calBtn) return
-    const b = calBtn
-    b.setAttribute('aria-expanded', 'false'); calBtn = null; cal.hidden = true
-    if (refocus) b.focus({ preventScroll: true })
-  }
-  function pickDay(iso) {
-    const input = $(calBtn.dataset.for)
-    closeCal(true)
-    if (input.value !== iso) { input.value = iso; input.onchange() }
-  }
-  function drawCal(focus) {
-    const from = $('awayFrom').value, to = $('awayTo').value, own = $(calBtn.dataset.for).value, now = today()
-    const icon = (cls, name, path, fn) => { const b = el('button', { type: 'button', class: cls, 'aria-label': name, title: name, onclick: fn }); b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + path + '"/></svg>'; return b }
-    const step = n => () => { calDay = addMonths(calDay, calMonths ? n * 12 : n); drawCal(n < 0 ? '.back' : '.fwd') }
-    const title = el('button', { type: 'button', class: 'calTitle', 'aria-live': 'polite', title: calMonths ? 'Back to days' : 'Choose a month', onclick: () => { calMonths = !calMonths; drawCal('.calTitle') } }, dayText(calDay, calMonths ? { year: 'numeric' } : { month: 'long', year: 'numeric' }))
-    const top = el('div', { class: 'calTop' }, title, icon('calMove back', calMonths ? 'Previous year' : 'Previous month', 'M15 5l-7 7 7 7', step(-1)), icon('calMove fwd', calMonths ? 'Next year' : 'Next month', 'M9 5l7 7-7 7', step(1)))
-    let grid
-    if (calMonths) {
-      grid = el('div', { class: 'calMonths' }, ...Array.from({ length: 12 }, (_, i) => {
-        const m = calDay.slice(0, 5) + String(i + 1).padStart(2, '0')
-        return el('button', { type: 'button', class: own.startsWith(m) ? 'end' : '', onclick: () => { calDay = addMonths(calDay, i + 1 - Number(calDay.slice(5, 7))); calMonths = false; drawCal('[tabindex="0"]') } }, dayText(m + '-01', { month: 'short' }))
-      }))
-    } else {
-      const first = calDay.slice(0, 8) + '01', start = addDays(first, -((utc(first).getUTCDay() + 6) % 7))
-      grid = el('div', { class: 'calDays' }, ...['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su'].map(d => el('span', { 'aria-hidden': 'true' }, d)), ...Array.from({ length: 42 }, (_, i) => {
-        const d = addDays(start, i), end = d === from || d === to
-        const cls = [end ? 'end' : d > from && d < to ? 'mid' : '', d === now ? 'now' : '', d.slice(0, 7) === calDay.slice(0, 7) ? '' : 'out'].join(' ').trim()
-        const b = el('button', { type: 'button', class: cls, tabindex: d === calDay ? '0' : '-1', 'aria-label': dayText(d, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }), 'aria-pressed': String(d === own), onclick: () => pickDay(d) }, String(Number(d.slice(8))))
-        b.dataset.day = d
-        return b
-      }))
-    }
-    const which = calBtn.dataset.for === 'awayFrom' ? 'From' : 'To'
-    cal.setAttribute('aria-label', 'Choose the ' + which + ' date')
-    cal.replaceChildren(top, grid, el('div', { class: 'calFoot' }, el('span', null, which + ' date'), el('button', { type: 'button', onclick: () => pickDay(today()) }, 'Today')))
-    placeCal()
-    if (focus) cal.querySelector(focus).focus({ preventScroll: true })
-  }
-  for (const b of [$('awayFromBtn'), $('awayToBtn')]) b.onclick = () => {
-    const same = calBtn === b
-    closeCal()
-    if (same) return
-    calBtn = b; calDay = $(b.dataset.for).value || today(); calMonths = false
-    b.setAttribute('aria-expanded', 'true'); cal.hidden = false
-    drawCal('[tabindex="0"]')
-  }
-  cal.onkeydown = e => {
-    if (e.key === 'Escape') { e.stopPropagation(); return closeCal(true) }
-    if (!e.target.dataset.day) return
-    const weekday = (utc(calDay).getUTCDay() + 6) % 7
-    const next = { ArrowLeft: () => addDays(calDay, -1), ArrowRight: () => addDays(calDay, 1), ArrowUp: () => addDays(calDay, -7), ArrowDown: () => addDays(calDay, 7), Home: () => addDays(calDay, -weekday), End: () => addDays(calDay, 6 - weekday), PageUp: () => addMonths(calDay, -1), PageDown: () => addMonths(calDay, 1) }[e.key]
-    if (next) { e.preventDefault(); calDay = next(); drawCal('[tabindex="0"]') }
-  }
-  cal.addEventListener('focusout', e => { if (calBtn && e.relatedTarget && !cal.contains(e.relatedTarget) && !e.relatedTarget.closest('.when')) closeCal() })
-  document.addEventListener('pointerdown', e => { if (calBtn && !cal.contains(e.target) && !e.target.closest('.when')) closeCal() })
-  addEventListener('resize', () => { if (calBtn) placeCal() })
-  addEventListener('scroll', () => { if (calBtn) placeCal() }, true)
-
-  resetState()
-  $('awayFrom').value = $('awayTo').value = today()
-  showDates()
-  let saved = null
-  try { saved = JSON.parse(sessionStorage.getItem(STORE)) } catch (e) { /* nothing saved */ }
-  if (saved && saved.token) {
-    S.auth = saved
-    note($('loginMsg'), 'info', 'Checking saved token…')
-    reloadUsers()
-  } else $('token').focus()
+  session ? enter() : show('login')
 })()
 </script>
 </body>
