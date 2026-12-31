@@ -219,7 +219,7 @@ input:not([type=checkbox]):focus, select:focus { outline: 2px solid var(--accent
     for (scheme of ['Bearer ', '']) {
       let res
       try { res = await fetch(USERS_URL, { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: scheme + token }, body: '{}' }) }
-      catch (e) { throw new Problem('network', 'Could not reach TMS. Connect to the office network or VPN and try again.') }
+      catch (e) { throw new Problem('network', 'Could not reach TMS. Connect to the office network or VPN. If the browser asks about your local network, choose Allow. If you blocked it, click the icon left of the web address, allow Local network access and try again.') }
       if (res.status >= 500) throw new Problem('tms', 'TMS has a problem right now. Try again in a minute.')
       list = res.ok ? findList(await res.json().catch(() => null)) : null
       if (list && list.length) break
