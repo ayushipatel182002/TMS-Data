@@ -104,11 +104,11 @@ input:not([type=checkbox]):focus, select:focus { outline: 2px solid var(--accent
   <section class="panel signin" data-view="signup" hidden>
     <span class="mark"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.500"/><path d="M3 20c.4-3.800 2.700-6 6-6s5.600 2.200 6 6M16 5a3.500 3.500 0 0 1 0 6.500M18 14.500c1.800.8 2.800 2.700 3 5.500"/></svg></span>
     <h1>Create your account</h1>
-    <p class="soft">Your name and company email are taken from TMS. The token is checked with TMS only and not saved. Use the office network or VPN.</p>
+    <p class="soft">You can log in after the admin approves you.</p>
     <form id="signupForm">
-      <label for="signupToken">1. TMS token</label>
-      <div class="field"><input id="signupToken" type="password" autocomplete="off" spellcheck="false" required><button class="text" type="button" data-show="signupToken">Show</button></div>
-      <label for="signupPassword">2. Choose a new password <small>(8 characters or more)</small></label>
+      <label for="signupEmail">Company email <small>(this is your username)</small></label>
+      <div class="field"><input id="signupEmail" type="email" autocomplete="username" spellcheck="false" maxlength="200" required></div>
+      <label for="signupPassword">Password <small>(8 characters or more)</small></label>
       <div class="field"><input id="signupPassword" type="password" autocomplete="new-password" minlength="8" maxlength="72" required><button class="text" type="button" data-show="signupPassword">Show</button></div>
       <button class="btn solid" type="submit">Create account</button>
     </form>
@@ -303,9 +303,9 @@ input:not([type=checkbox]):focus, select:focus { outline: 2px solid var(--accent
     $('tokenWho').textContent = me.email; $('toAdmin').hidden = !me.admin
     show('token', type, msg)
   }
-  async function openDashboard(auth, resumed) {
+  async function openDashboard(auth, resumed, owner = {}) {
     const mine = turn
-    const { html } = await ask('open', { tms_user_id: String(auth.userId), resumed })
+    const { html } = await ask('open', { tms_user_id: String(auth.userId), resumed, name: owner.name, employee_id: owner.employeeId })
     if (mine !== turn) return
     store.set(TMS, auth)
     clearSecrets()
@@ -409,11 +409,10 @@ input:not([type=checkbox]):focus, select:focus { outline: 2px solid var(--accent
     await enter()
   })
   form('signupForm', async () => {
-    const owner = await tmsOwner($('signupToken').value.trim()), mail = owner.emails[0]
-    if (!mail) throw new Problem('mismatch', 'TMS has no email for you. Ask the admin.')
-    await askOpenly('signup', { email: mail, password: $('signupPassword').value, name: owner.name, employee_id: owner.employeeId, tms_user_id: owner.id })
+    const mail = email('signupEmail')
+    await askOpenly('signup', { email: mail, password: $('signupPassword').value })
     $('loginEmail').value = mail; clearSecrets()
-    show('login', 'info', 'Thanks, ' + owner.name + '. Your account was created. Your login email is ' + mail + '. You can open the dashboard after the admin approves you.')
+    show('login', 'info', 'Your account was created. You can log in after the admin approves you.')
   })
   form('passwordForm', async () => {
     await ask('password', { password: $('ownPassword').value })
@@ -423,7 +422,8 @@ input:not([type=checkbox]):focus, select:focus { outline: 2px solid var(--accent
     const token = $('tmsToken').value.trim(), sessionId = $('tmsSession').value.trim()
     if (!/^[\x21-\x7e]*$/.test(sessionId)) throw new Problem('token', 'The Session ID has spaces or invalid characters. Copy it again.')
     const owner = await tmsOwner(token)
-    await openDashboard({ token, scheme: owner.scheme, sessionId, userId: owner.id }, false)
+    if (!owner.emails.includes(me.email)) throw new Problem('mismatch', 'This token belongs to ' + owner.name + ', not to ' + me.email + '. Use your own TMS token.')
+    await openDashboard({ token, scheme: owner.scheme, sessionId, userId: owner.id }, false, owner)
   })
   document.querySelectorAll('input[type=password]').forEach(i => { i.dataset.secret = '' })
   document.querySelectorAll('[data-show]').forEach(b => { b.onclick = () => { const i = $(b.dataset.show), hide = i.type === 'text'; i.type = hide ? 'password' : 'text'; b.textContent = hide ? 'Show' : 'Hide' } })
