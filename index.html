@@ -6,25 +6,28 @@
 <meta name="referrer" content="no-referrer">
 <title>People Desk</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232563eb'/%3E%3Cg fill='none' stroke='%23fff' stroke-width='2.500' stroke-linecap='round'%3E%3Ccircle cx='16' cy='12' r='4.500'/%3E%3Cpath d='M8 25c.5-5 3.500-7.500 8-7.500s7.500 2.500 8 7.500'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap">
 <style>
 :root {
   color-scheme: light;
   --bg: #f7f8f9; --surface: #fff; --sunk: #f3f4f6; --ink: #14171c; --soft: #5d6673; --line: #e5e7eb; --edge: #cfd4da;
   --accent: #2563eb; --accent-ink: #1d4fc4; --accent-soft: #eaf1fe; --track: #edeff2; --btn: #14171c; --btn-ink: #fff; --btn-hover: #333a45;
   --ok: #17693c; --ok-bg: #e5f5eb; --warn: #8f4a06; --warn-bg: #fdf0dd; --bad: #b02a25; --bad-bg: #fdeae9;
-  --lift: 0 1px 2px rgb(16 24 40 / .05); --pop: 0 12px 32px rgb(16 24 40 / .16), 0 2px 6px rgb(16 24 40 / .08);
-  --font: Inter, 'Segoe UI Variable Text', 'Segoe UI', -apple-system, system-ui, sans-serif;
+  --lift: 0 1px 2px rgb(16 24 40 / .05); --hover: 0 10px 24px rgb(16 24 40 / .09), 0 2px 6px rgb(16 24 40 / .05); --pop: 0 12px 32px rgb(16 24 40 / .16), 0 2px 6px rgb(16 24 40 / .08);
+  --font: Poppins, 'Segoe UI', -apple-system, system-ui, sans-serif;
 }
 :root[data-theme=dark] {
   color-scheme: dark;
   --bg: #0c0e11; --surface: #14171b; --sunk: #1c2026; --ink: #eef0f3; --soft: #9aa3af; --line: #262b32; --edge: #3a414b;
   --accent: #5b8def; --accent-ink: #9dbdf9; --accent-soft: #18263f; --track: #22272e; --btn: #eef0f3; --btn-ink: #14171c; --btn-hover: #fff;
   --ok: #7fd6a1; --ok-bg: #14301f; --warn: #f0b673; --warn-bg: #38260f; --bad: #ff9f98; --bad-bg: #3d1a18;
-  --lift: none; --pop: 0 16px 40px rgb(0 0 0 / .55);
+  --lift: none; --hover: 0 10px 24px rgb(0 0 0 / .45); --pop: 0 16px 40px rgb(0 0 0 / .55);
 }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
-body { margin: 0; background: var(--bg); color: var(--ink); font: 14px/1.45 var(--font); -webkit-font-smoothing: antialiased; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 13.5px/1.5 var(--font); -webkit-font-smoothing: antialiased; }
 h1, h2, h3, p, dl, dd { margin: 0; }
 h1, h2, h3 { font-weight: 600; line-height: 1.3; letter-spacing: -.01em; }
 h2 { font-size: 15px; }
@@ -108,7 +111,7 @@ input:not([type=checkbox]):focus, select:focus { outline: 2px solid var(--accent
 .col > span { position: absolute; top: 100%; margin-top: 5px; font-size: 12px; color: var(--soft); white-space: nowrap; }
 .col em { display: none; position: absolute; z-index: 3; bottom: calc(var(--h) + 8px); left: 50%; transform: translateX(-50%); padding: 6px 10px; border-radius: 8px; background: var(--btn); color: var(--btn-ink); font-style: normal; font-size: 12.5px; white-space: nowrap; pointer-events: none; } .col:hover em, .col:focus-visible em { display: block; }
 .col:nth-last-child(-n+2) em { left: auto; right: 0; transform: none; } .col.first em { left: 0; transform: none; }
-.dept { display: grid; grid-template-columns: minmax(0, 118px) minmax(0, 1fr) 34px; align-items: center; gap: 10px; width: calc(100% + 16px); min-height: 28px; margin: 0 -8px; padding: 0 8px; border: 0; border-radius: 6px; background: none; text-align: left; }
+.dept { display: grid; grid-template-columns: minmax(0, 142px) minmax(0, 1fr) 30px; align-items: center; gap: 10px; width: calc(100% + 16px); min-height: 28px; margin: 0 -8px; padding: 0 8px; border: 0; border-radius: 6px; background: none; text-align: left; }
 .dept span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .dept span:last-child { text-align: right; font-variant-numeric: tabular-nums; font-weight: 500; }
 .dept i { height: 8px; width: var(--w); border-radius: 0 4px 4px 0; background: var(--accent); }
 .dept:hover { background: var(--sunk); } .dept[aria-pressed=true] { background: var(--accent-soft); color: var(--accent-ink); font-weight: 500; }
@@ -151,13 +154,44 @@ dt, dd { padding: 8px 0; border-top: 1px solid var(--line); overflow-wrap: anywh
 #files { width: min(900px, calc(100vw - 32px)); } #fileList { overflow: auto; padding: 20px 24px; display: grid; gap: 22px; } #fileList img { max-width: 100%; border-radius: 8px; } #fileList iframe { width: 100%; height: 64vh; border: 1px solid var(--line); border-radius: 8px; } #fileList b { display: block; margin-bottom: 8px; font-weight: 500; overflow-wrap: anywhere; } #fileList a { color: var(--accent-ink); }
 @media (prefers-reduced-motion: no-preference) { dialog[open] { animation: rise .16s ease-out; } @keyframes rise { from { opacity: 0; transform: translateY(8px); } } }
 
+/* hover and press */
+.btn, .text, .rail button, .kpi, .insights > .panel, .card, .exit, .dept, .dept i, .col, .col i, .seg button, tbody tr, tbody td, .face, th button, #colList label, input, select, .btn svg, .rail svg, .kpi b, .meter i { transition: background-color .18s ease, border-color .18s ease, color .18s ease, box-shadow .18s ease, transform .18s ease, opacity .18s ease; }
+@media (hover: hover) {
+  .btn:hover:not(:disabled) { box-shadow: 0 3px 8px rgb(16 24 40 / .1); }
+  .btn:hover:not(:disabled) svg { color: var(--accent); } .btn.solid:hover:not(:disabled) svg { color: inherit; }
+  .rail button:hover svg { color: var(--accent); }
+  .kpi:hover, .card:hover { border-color: var(--accent); box-shadow: var(--hover); }
+  .kpi[aria-pressed=true]:hover { box-shadow: 0 0 0 1px var(--accent), var(--hover); }
+  .kpi:hover b { color: var(--accent-ink); }
+  .insights > .panel:hover { border-color: var(--edge); box-shadow: var(--hover); }
+  .plot:hover .col i { opacity: .4; } .plot .col:hover i { opacity: 1; }
+  .dept:hover i { background: var(--accent-ink); }
+  .seg button:hover { color: var(--ink); }
+  tbody tr:hover { background: var(--accent-soft); } tbody tr:hover td:first-child { box-shadow: inset 3px 0 0 var(--accent); } tbody tr:hover .who b, .card:hover .who b, .exit:hover .who b { color: var(--accent-ink); }
+  th button:hover { background: var(--sunk); }
+  #colList label { cursor: pointer; }
+  input:not([type=checkbox]):hover, select:hover { border-color: var(--accent); }
+  select { cursor: pointer; }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .kpi:hover, .card:hover { transform: translateY(-3px); }
+  .btn.solid:hover:not(:disabled) { transform: translateY(-1px); }
+  .rail button:hover svg { transform: scale(1.12); }
+  #refresh:hover:not(:disabled) svg { transform: rotate(90deg); } #theme:hover svg { transform: rotate(-20deg); }
+  #export:hover:not(:disabled) svg, #awayExport:hover:not(:disabled) svg { transform: translateY(2px); }
+  tbody tr:hover .face, .card:hover .face, .exit:hover .face { transform: scale(1.08); }
+  .exit:hover { transform: translateX(3px); }
+}
+.btn:active:not(:disabled), .kpi:active, .card:active { transform: scale(.98); }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
 @media (max-width: 860px) {
   #app { grid-template-columns: minmax(0, 1fr); align-content: start; }
   .rail { position: static; height: auto; flex-direction: row; align-items: center; overflow-x: auto; padding: 8px 12px; border-right: 0; border-bottom: 1px solid var(--line); } .brand { padding: 0 6px 0 0; } .brand span:last-child, .rail .gap, .rail .state, .rail svg:not(.mark svg), .rail .n { display: none; }
-  .rail button { padding: 0 6px; font-size: 13px; } .rail { padding: 8px 10px; gap: 1px; }
+  .rail button { padding: 0 5px; font-size: 12px; } .rail { padding: 8px; gap: 0; }
   .top { position: static; padding: 10px 16px; } #refresh { width: 36px; padding: 0; } #refreshText { display: none; }
   .content { padding: 16px 16px 32px; } .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } .kpi { padding: 12px; } .kpi b { font-size: 24px; } .insights { grid-template-columns: minmax(0, 1fr); }
-  .find { max-width: none; flex-basis: 100%; } #colList { right: auto; left: 0; } .signin { padding: 24px 20px; }
+  .find { max-width: none; flex-basis: 100%; } #colList { position: fixed; inset: auto 16px 16px; width: auto; max-height: 60vh; } .signin { padding: 24px 20px; }
 }
 </style>
 </head>
@@ -631,7 +665,10 @@ dt, dd { padding: 8px 0; border-top: 1px solid var(--line); overflow-wrap: anywh
     const q = $('search').value.trim().toLowerCase()
     const rows = S.users.filter(u => inView(u, S.view) && Object.entries(S.filters).every(([k, v]) => !v || list(u[k]).includes(v)) &&
       (!q || S.columns.some(k => text(u[k]).toLowerCase().includes(q))))
-    if (S.sortKey) rows.sort((a, b) => S.sortDir * text(a[S.sortKey]).localeCompare(text(b[S.sortKey]), undefined, { numeric: true, sensitivity: 'base' }))
+    if (S.sortKey) rows.sort((a, b) => {
+      const x = text(a[S.sortKey]), y = text(b[S.sortKey])
+      return !x || !y ? (x ? -1 : y ? 1 : 0) : S.sortDir * x.localeCompare(y, undefined, { numeric: true, sensitivity: 'base' })   // blanks always last
+    })
     return rows
   }
   function personCell(u, k) {
@@ -651,7 +688,7 @@ dt, dd { padding: 8px 0; border-top: 1px solid var(--line); overflow-wrap: anywh
     document.querySelectorAll('#filters select').forEach(s => { s.value = S.filters[s.dataset.key] || '' })
     $('clear').hidden = !Object.values(S.filters).some(Boolean)
     $('listTitle').textContent = VIEWS[S.view]
-    const cards = S.layout === 'cards'
+    const cards = S.layout === 'cards', noColumns = !cards && !cols.length
     $('asTable').setAttribute('aria-pressed', !cards); $('asCards').setAttribute('aria-pressed', cards)
     $('tableBox').hidden = cards; $('cards').hidden = !cards || !rows.length; $('cols').hidden = cards
 
@@ -663,12 +700,12 @@ dt, dd { padding: 8px 0; border-top: 1px solid var(--line); overflow-wrap: anywh
       return el('th', { 'aria-sort': on ? (S.sortDir > 0 ? 'ascending' : 'descending') : 'none' }, b)
     }))
     if (focused) [...$('head').querySelectorAll('button')].find(b => b.dataset.sort === focused)?.focus()
-    $('body').replaceChildren(...(cards ? [] : shown.map(u => openRow(el('tr', null, ...cols.map(k => personCell(u, k))), () => openPerson(u)))))
+    $('body').replaceChildren(...(cards || noColumns ? [] : shown.map(u => openRow(el('tr', null, ...cols.map(k => personCell(u, k))), () => openPerson(u)))))
     $('cards').replaceChildren(...(cards ? shown.map(u => el('button', { class: 'card', onclick: () => openPerson(u) },
       who(nameOf(u) || 'User', text(u.designation) || emailOf(u)), el('span', null, S.deptKey ? text(u[S.deptKey]) || '–' : emailOf(u)),
       el('span', { class: 'row' }, S.statusKey && text(u[S.statusKey]) ? accountTag(u[S.statusKey]) : null, onNotice(u) ? noticeTag(u) : null))) : []))
-    $('empty').hidden = rows.length > 0
-    $('empty').textContent = S.view === 'notice' && !S.users.some(onNotice) ? 'No one is on notice period.' : 'No one matches your search and filters.'
+    $('empty').hidden = rows.length > 0 && !noColumns
+    $('empty').textContent = noColumns && rows.length ? 'No columns are selected. Pick at least one from Columns.' : S.view === 'notice' && !S.users.some(onNotice) ? 'No one is on notice period.' : 'No one matches your search and filters.'
     $('export').disabled = !rows.length || !cols.length
   }
 
@@ -714,7 +751,7 @@ dt, dd { padding: 8px 0; border-top: 1px solid var(--line); overflow-wrap: anywh
   const SLOTS = { FD: 'Full day', HD: 'Half day', '1H': 'First half', '2H': 'Second half' }
   const slotText = v => SLOTS[text(v).toUpperCase()] || text(v)
   const filesOf = r => (Array.isArray(r.attachments) ? r.attachments : []).map(x => text(isObj(x) ? x.path || x.url || x.file : x)).filter(Boolean)
-  const fileUrl = p => /^https?:\/\//i.test(p) ? p : FILES_BASE + encodeURI(p)
+  const fileUrl = p => /^https?:\/\//i.test(p) ? p : FILES_BASE + encodeURI(p.replace(/^\/+/, '')).replace(/#/g, '%23').replace(/\?/g, '%3F')
   function fileName(p) { const n = p.split('/').pop() || p; try { return decodeURIComponent(n) } catch (e) { return n } }
 
   function awayRange() {
@@ -883,7 +920,9 @@ dt, dd { padding: 8px 0; border-top: 1px solid var(--line); overflow-wrap: anywh
   $('export').onclick = () => { const c = shownColumns(); saveCsv(S.view === 'notice' ? 'people-on-notice' : 'people', c.map(label), matching().map(u => c.map(k => text(u[k])))) }
   $('pickToday').onclick = () => setDates(today(), today())
   $('pickWeek').onclick = () => setDates(...thisWeek())
-  $('awayFrom').onchange = $('awayTo').onchange = () => { S.awayPage = 1; loadAway(S.section, true) }
+  // Keep the range valid: the date just changed wins, and the other one follows it.
+  $('awayFrom').onchange = () => { const from = $('awayFrom').value || today(), to = $('awayTo').value; setDates(from, to < from ? from : to) }
+  $('awayTo').onchange = () => { const to = $('awayTo').value || $('awayFrom').value, from = $('awayFrom').value; setDates(from > to ? to : from, to) }
   $('awaySearch').oninput = () => { S.awayPage = 1; drawAway() }
   $('awayPrev').onclick = () => { S.awayPage--; drawAway() }
   $('awayNext').onclick = () => { S.awayPage++; drawAway() }
@@ -897,6 +936,8 @@ dt, dd { padding: 8px 0; border-top: 1px solid var(--line); overflow-wrap: anywh
   })
   $('files').addEventListener('close', () => $('fileList').replaceChildren())
   document.addEventListener('click', e => { if (!$('cols').contains(e.target)) $('cols').open = false })
+
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('cols').open) { $('cols').open = false; $('cols').firstElementChild.focus() } })
 
   function setTheme(t) {
     document.documentElement.dataset.theme = t
